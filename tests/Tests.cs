@@ -155,6 +155,9 @@ public static class Tests
         Expect("weather in new york tomorrow", "finds", "sky");
         Expect("temperature in Oslo", "finds", "sky");
         Expect("when i say lights out, mute", "asks", "mute");
+        Expect("create routine gaming: open discord, open spotify and set volume to 70", "asks", "this: open discord; open spotify; set volume to 70.");
+        Expect("create routine gaming open discord open spotify and mute", "asks", "gaming");
+        Expect("when I say movie night open netflix and mute", "asks", "this: open netflix; mute.");
         Expect("what's my name", "says", "haven't told me");
 
         brain.Answer("call me captain").Act();
