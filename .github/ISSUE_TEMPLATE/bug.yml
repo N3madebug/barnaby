@@ -1,0 +1,23 @@
+name: Something went wrong
+description: Barnaby misheard you, did the wrong thing, or broke
+body:
+  - type: input
+    id: said
+    attributes:
+      label: What did you say or type?
+    validations:
+      required: true
+  - type: input
+    id: heard
+    attributes:
+      label: What did the small line above the box show?
+  - type: textarea
+    id: did
+    attributes:
+      label: What did Barnaby do, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and language

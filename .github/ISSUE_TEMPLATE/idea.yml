@@ -1,0 +1,9 @@
+name: Idea or phrase
+description: Something Barnaby should understand or be able to do
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you say, and what should happen?
+    validations:
+      required: true
