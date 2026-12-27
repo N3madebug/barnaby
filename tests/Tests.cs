@@ -89,6 +89,8 @@ public static class Tests
         Expect("what is 12 times 7", "says", "84");
         Expect("what is 15% of 80", "says", "12");
         Expect("5 / 0", "says", "Bold");
+        Expect("what is 5 plus 5 plus 5", "says", "15");
+        Expect("20 minus 5 plus 1", "says", "16");
         Expect("how are you", "says", "");
         Expect("I'm home", "finds", "Welcome home");
         Expect("run a diagnostic", "finds", "diagnostics");
@@ -110,7 +112,53 @@ public static class Tests
         Expect("who invented the telephone", "unknown", "");
         Expect("shut the door", "says", "don't see");
 
+        // Found by trying everyday wording.
+        Expect("can you please open youtube", "acts", "youtube");
+        Expect("i want to open spotify", "acts", "Spotify");
+        Expect("open discord and spotify", "acts", "");
+        Expect("open spotify and play some music", "acts", "");
+        Expect("open spotify then discord", "acts", "");
+        Expect("play the next song", "acts", "Next");
+        Expect("play me some jazz", "acts", "is jazz");
+        Expect("turn the music off", "acts", "play or pause");
+        Expect("what time does the shop close", "unknown", "");
+        Expect("what's the day after tomorrow", "says", DateTime.Now.AddDays(2).ToString("MMMM d"));
+        Expect("will it rain in Oslo tomorrow", "finds", "sky");
+        Expect("shut the computer down", "asks", "Yes or no");
+        Expect("goodbye barnaby", "acts", "Goodbye");
+        Expect("can you hear me", "says", "");
+        Expect("open facebook dot com", "acts", "facebook.com");
+        Expect("close zzqx and qqzx", "says", "don't see");
+        foreach (var talk in new[] { "my friend is coming over", "I'm playing a game right now", "what do you think about video games", "can we talk", "what should I do today", "you are not listening", "why are you so bad", "can you help me with my homework" })
+            Is("conversation: " + talk, Ai.IsConversation(talk), true);
+        foreach (var wish in new[] { "it's too loud", "I can't hear the music", "I need to wake up in ten minutes", "put some music on", "who invented the telephone", "bring up my browser", "turn it all off" })
+            Is("a wish: " + wish, Ai.IsConversation(wish), false);
+        Expect("open discord and shut down", "says", "couldn't find");
+        Expect("go to the bottom", "unknown", "");
+        foreach (var phrase in new[] { "turn up the volume", "turn the volume up", "make it louder" }) Expect(phrase, "acts", "up");
+        foreach (var phrase in new[] { "turn down the volume", "lower the volume", "quieter" }) Expect(phrase, "acts", "down");
+        Expect("volume to max", "acts", "100 percent");
+        Expect("play some music", "acts", "play or pause");
+        Expect("pause spotify", "acts", "play or pause");
+        Expect("skip song", "acts", "Next");
+        Expect("previous track", "acts", "Previous");
+        Expect("play the last song", "acts", "Previous");
+        Expect("lock the computer", "acts", "Locking");
+        Expect("shut up", "says", "Very well");
+        Expect("stop", "says", "Very well");
+        Expect("close all windows", "says", "rather not");
+        Expect("exit full screen", "acts", "normal");
+        Expect("what time is it in tokyo", "acts", "tokyo");
+        Expect("what time is it in the morning", "says", "It's");
+        Expect("what is the date tomorrow", "says", DateTime.Now.AddDays(1).ToString("MMMM d"));
+        Expect("search cute cats on google", "acts", "for cute cats.");
+        Expect("weather in new york tomorrow", "finds", "sky");
+        Expect("temperature in Oslo", "finds", "sky");
+        Expect("when i say lights out, mute", "asks", "mute");
+        Expect("what's my name", "says", "haven't told me");
+
         brain.Answer("call me captain").Act();
+        Expect("what's my name", "says", "Captain");
         Expect("I'm home", "finds", "Captain");
         brain.Answer("I live in Paris").Act();
         Expect("weather", "finds", "sky");
@@ -127,8 +175,8 @@ public static class Tests
         // The language model may only name a command, and never writes things down unasked.
         Is("model command", Kind(Hud.Resolve(brain, "COMMAND: open spotify", "put some music on").Value), "acts");
         Is("model power", Kind(Hud.Resolve(brain, "COMMAND: shut down", "turn it all off").Value), "asks");
-        Is("model invention", Kind(Hud.Resolve(brain, "COMMAND: format c:", "clean up").Value), "says");
-        Is("model reminder out of nowhere", Kind(Hud.Resolve(brain, "COMMAND: remind me at 6 pm to rest", "I had a rough day").Value), "says");
+        Is("model invention", Kind(Hud.Resolve(brain, "COMMAND: format c:", "clean up").Value), "unknown");
+        Is("model reminder out of nowhere", Kind(Hud.Resolve(brain, "COMMAND: remind me at 6 pm to rest", "I had a rough day").Value), "unknown");
         foreach (var message in new[] { "text mom that I am late", "please send an email to my boss", "tell Eva I said hello" })
             Is("model never searches for: " + message, Kind(Hud.Resolve(brain, "COMMAND: search for " + message, message).Value), "says");
         Is("model may still search", Kind(Hud.Resolve(brain, "COMMAND: search for pizza near me", "tell me where to get pizza").Value), "acts");
@@ -148,6 +196,11 @@ public static class Tests
         say("reminders", "Nothing is set.");
         say("Hey Barnaby, set a timer for 10 minutes.", "Timer set for 10 minutes.");
         say("timer for an hour and a half", "Timer set for 1 hour 30 minutes.");
+        say("set a timer for 2 and a half minutes", "Timer set for 2 minutes 30 seconds.");
+        say("cancel timer for 2 minutes", "Cancelled: 2 minutes 30 seconds.");
+        say("remind me tomorrow to call mom", "What time tomorrow? Try: remind me tomorrow at 9 to call Mom.");
+        say("take a note", "What shall I write? Try: note buy milk.");
+        Is("do i have any alarms", skills.Answer("do i have any alarms", now).Text.StartsWith("10 minutes timer"), true);
         say("timer half an hour", "Timer set for 30 minutes.");
         say("timer", "For how long? Try: timer 10 minutes.");
         say("remind me in 20 minutes to check the oven", "I'll remind you in 20 minutes: check the oven.");
@@ -157,6 +210,9 @@ public static class Tests
         say("remind me to look at 5 emails in 2 hours", "I'll remind you in 2 hours: look at 5 emails.");
         say("remind me to pay on Friday at 5", "I can only set reminders for today or tomorrow by time, or in a number of hours.");
         say("set an alarm for 7:30", "Alarm set for 7:30 PM.");
+        Is("half past", skills.Answer("set an alarm for half past six", now).Text, "Alarm set for 6:30 PM.");
+        Is("quarter to", skills.Answer("wake me up at quarter to seven", now).Text, "Alarm set for 6:45 PM.");
+        Is("every day", skills.Answer("remind me every day to drink water", now).Text.StartsWith("I can only set"), true);
         say("note Kľúče sú u Evy", "Noted: Kľúče sú u Evy.");
         say("last note", "2026-12-27 14:00  Kľúče sú u Evy");
         say("cancel reminder about oven", "Cancelled: check the oven.");
@@ -228,6 +284,8 @@ public static class Tests
     {
         Is("numbers", Spoken.Tidy("set a timer for twenty five minutes"), "set a timer for 25 minutes");
         Is("clock", Spoken.Tidy("wake me up at seven thirty"), "wake me up at 7:30");
+        Is("a hundred", Spoken.Tidy("set volume to one hundred"), "set volume to 100");
+        Is("stop alone is harmless", Spoken.NeedsYes("stop"), false);
         Is("yes", Spoken.IsYes("yes please"), true);
         Is("no", Spoken.IsNo("never mind"), true);
         Is("not a yes", Spoken.IsYes("yesterday was fine"), false);

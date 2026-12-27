@@ -73,7 +73,9 @@ public static class Hearing
             foreach (var one in question.Split('|'))
             {
                 clock.Restart();
-                var found = Hud.Resolve(brain, ai.Ask(one.Trim()), one);
+                string reply = ai.Ask(one.Trim());
+                var found = Hud.Resolve(brain, reply, one);
+                if (found.Value.IsUnknown) found = Hud.Resolve(brain, ai.Ask(one.Trim(), false), one);
                 Console.WriteLine(clock.Elapsed.TotalSeconds.ToString("0.0") + " s  " + one.Trim() + " => " + (found.Key == "" ? "" : "[" + found.Key + "] ") + found.Value.Text);
             }
         }
