@@ -440,7 +440,7 @@ public class Hud : Window
         // Without the name, a stray word or two is probably not for Barnaby.
         if (!isNamed && answer.IsUnknown && command.Split(' ').Length < 3) return;
         StopWaiting();
-        if (answer.IsUnknown && ai.CanThink) { Think(command, answer); return; }
+        if (answer.IsUnknown && ai.WillThink) { Think(command, answer); return; }
         if (answer.IsOffer) Offer(answer, answer.Text);
         else if (answer.Act != null && Spoken.NeedsYes(command)) Offer(answer, "Did you say " + command + "? Yes or no.");
         else
@@ -454,13 +454,19 @@ public class Hud : Window
     // Asks the brain; it may answer, or name one of the commands Barnaby already has.
     void Think(string question, Reply fallback)
     {
-        said.Text = "One moment...";
+        said.Text = ai.CanThink ? "One moment..." : "I'm still waking up. Your answer is coming...";
         glow.BeginAnimation(SolidColorBrush.ColorProperty, null);
         glow.Color = Gold;
         ThreadPool.QueueUserWorkItem(_ =>
         {
             string reply = null;
-            try { reply = ai.Ask(question); } catch (Exception) { }
+            try
+            {
+                reply = ai.Ask(question);
+                // A command that does not exist was never meant as one, so talk instead.
+                if (reply.Contains("COMMAND:") && Resolve(Brain, reply, question).Value.IsUnknown) reply = ai.Ask(question, false);
+            }
+            catch (Exception) { }
             Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (string.IsNullOrEmpty(reply)) { Offer(fallback, fallback.Text); return; }
@@ -490,9 +496,9 @@ public class Hud : Window
         // A reminder or note out of nowhere is a mistake, not a wish.
         if (System.Text.RegularExpressions.Regex.IsMatch(command, "^(?:remind|timer|note)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
             && !System.Text.RegularExpressions.Regex.IsMatch(question, @"\b(?:remind\w*|remember|forget|timer?|wake|alarm|note|write|minutes?|hours?|seconds?)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
-            return new KeyValuePair<string, Reply>("", new Reply("I'm listening. Tell me more, or tell me what would help.", null));
+            return new KeyValuePair<string, Reply>("", new Reply("I'm listening. Tell me more, or tell me what would help.", null) { IsUnknown = true });
         var answer = brain.Answer(command);
-        if (answer.IsUnknown) answer = new Reply("I'm afraid I can't do that one yet.", null);
+        if (answer.IsUnknown) answer = new Reply("I'm afraid I can't do that one yet.", null) { IsUnknown = true };
         return new KeyValuePair<string, Reply>(command.ToLower(), answer);
     }
 
@@ -529,7 +535,7 @@ public class Hud : Window
         StopWaiting();
         if (held != null && Spoken.IsYes(text.ToLower())) { Do(new Reply("Very good.", held.Act)); return; }
         var answer = Brain.Answer(text);
-        if (answer.IsUnknown && ai.CanThink) Think(text, answer);
+        if (answer.IsUnknown && ai.WillThink) Think(text, answer);
         else if (answer.IsOffer) Offer(answer, answer.Text);
         else Do(answer);
     }

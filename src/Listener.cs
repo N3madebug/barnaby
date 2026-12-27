@@ -393,6 +393,7 @@ public static class Spoken
         text = Regex.Replace(text, @"\byou tube\b", "youtube");
         text = Regex.Replace(text, @"\bnote pad\b", "notepad");
         text = Regex.Replace(text, @"\bo'?clock\b", "");
+        text = Regex.Replace(text, @"\b(?:one|a) hundred\b", "100");
         // Said quickly, "in ten minutes" often comes out as "and ten minutes".
         text = Regex.Replace(text, @"\bremind me and\b", "remind me in");
         // Common mishearings at the very start of a command.
@@ -432,6 +433,6 @@ public static class Spoken
     // Mishearing one of these would be a nuisance, so a spoken one is checked first.
     public static bool NeedsYes(string command)
     {
-        return Regex.IsMatch(command, @"^(?:lock|cancel(?! (?:the )?(?:shut ?down|restart|reboot))|stop(?! (?:the )?music)|delete|remove|clear|goodbye|bye|close(?! (?:the |this )?tab)|exit|quit)\b");
+        return Regex.IsMatch(command, @"^(?:lock|cancel(?! (?:the )?(?:shut ?down|restart|reboot))|stop(?!$| talking| full|(?: the| my)? ?(?:music|song|spotify))|delete|remove|clear|goodbye|bye|close(?! (?:the |this )?tab)|exit(?! full)|quit)\b");
     }
 }

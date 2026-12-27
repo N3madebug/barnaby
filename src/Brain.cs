@@ -168,6 +168,31 @@ public class Brain
         return () => Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
     }
 
+    // Null when it is not two known things.
+    Reply Both(string text)
+    {
+        // Two things to open, or one to open and one to do.
+        var pair = Regex.Match(text, @"^(?<v>open|launch|start|close) (?<a>.+?) (?:and then|and|then) (?<b>.+)$");
+        if (pair.Success)
+        {
+            string verb = pair.Groups["v"].Value == "close" ? "close " : "open ", first = verb + pair.Groups["a"].Value, second = pair.Groups["b"].Value;
+            if (verb == "close ")
+            {
+                var one = BuiltIn(first); var two = BuiltIn(verb + second);
+                if (one.Act != null && two.Act != null) return new Reply("Closing both.", () => { one.Act(); two.Act(); });
+            }
+            if (!CanRun(second)) second = "open " + second;
+            if (CanRun(first) && CanRun(second)) return new Reply(Chat.Pick("Both, right away.", "Very good."), Pc.RunAll(first + ";" + second));
+        }
+        return null;
+    }
+
+    bool CanRun(string command)
+    {
+        var r = BuiltIn(command);
+        return r.Act != null && !r.IsOffer && !r.IsUnknown && !Spoken.NeedsYes(command);
+    }
+
     // Decides what to do; nothing happens until the caller runs Act.
     public Reply Answer(string raw) { return FromPack(raw) ?? BuiltIn(raw); }
 
@@ -185,6 +210,7 @@ public class Brain
 
     public Reply BuiltIn(string raw)
     {
+        raw = Regex.Replace(raw.Trim(), @"^(?:(?:hey|hi|hello|ok|okay|so|and|please|" + Regex.Escape(Settings.Wake) + @"|(?:can|could|would|will) you|i(?: want|'d like| would like) (?:you )?to)\b[\s,]+)+", "", RegexOptions.IgnoreCase);
         string text = raw.Trim().TrimEnd('.', '!', '?').ToLower().Replace(",", "");
         foreach (var lead in new[] { "hey ", "hi ", "hello ", "ok ", "okay ", Settings.Wake + " ", "so ", "and ", "please ", "can you ", "could you " })
             if (text.StartsWith(lead)) text = text.Substring(lead.Length).Trim();
@@ -197,11 +223,16 @@ public class Brain
         if (text == "help" || text == "what can you do")
             return new Reply("Ask me anything, or try: I'm home. Weather. Party routine. Take a screenshot. The full list is under What can I say.", null);
 
+        // "Close X and Y" has to be split before it is taken for one long name.
+        if (text.StartsWith("close ") && Regex.IsMatch(text, @" (?:and|then) ")) { var both = Both(text); if (both != null) return both; }
         var pc = Pc.Answer(text, raw.Trim());
         if (pc != null) return pc;
         string talk = Chat.Answer(text);
         if (talk != null) return new Reply(talk, null);
 
+        var together = Both(text);
+        if (together != null) return together;
+        text = Regex.Replace(text, @"^(search .+) on google$", "$1");
         string query = After(text, "search the web for", "search for", "search", "google", "look up");
         if (!string.IsNullOrEmpty(query))
             return new Reply("Searching the web for " + query + ".",
@@ -222,6 +253,8 @@ public class Brain
             var site = Apps.Any(a => Plain(a.Name) == Plain(wanted)) ? null : Skills.Site(wanted);
             if (site != null) return site;
             var app = Find(wanted);
+            // "Go to the bottom" is not about an app.
+            if (app == null && text.StartsWith("go to")) return Unknown(text);
             if (app == null)
                 return new Reply(Apps.Count == 0 ? "I'm still finding your apps. Try again in a moment."
                     : "I couldn't find an app called " + wanted + ".", null);
@@ -229,32 +262,50 @@ public class Brain
                 () => Process.Start("explorer.exe", "\"shell:AppsFolder\\" + app.Id + "\""));
         }
 
-        if (text.Contains("volume up") || text == "louder" || text.Contains("turn it up"))
+        if (Regex.IsMatch(text, @"\bvolume up\b|^(?:make it |a bit )?louder$|\bturn (?:it|the (?:volume|sound|music)) up\b|^(?:turn|crank) up the (?:volume|sound|music)|^(?:raise|increase) the volume"))
             return new Reply("Turning it up.", () => { for (int i = 0; i < 5; i++) Native.Tap(0xAF); });
-        if (text.Contains("volume down") || text == "quieter" || text.Contains("turn it down"))
+        if (Regex.IsMatch(text, @"\bvolume down\b|^(?:make it |a bit )?quieter$|\bturn (?:it|the (?:volume|sound|music)) down\b|^turn down the (?:volume|sound|music)|^(?:lower|decrease|reduce) the volume"))
             return new Reply("Turning it down.", () => { for (int i = 0; i < 5; i++) Native.Tap(0xAE); });
         if (text == "mute" || text == "unmute")
             return new Reply("Switching the sound on or off.", () => Native.Tap(0xAD));
-        if (text == "play" || text == "pause" || text == "play music" || text == "pause music" || text == "stop music" || text == "stop the music" || text == "pause the music" || text == "resume")
+        if (Regex.IsMatch(text, @"^(?:play|pause|resume|(?:turn|switch) the music off|(?:play|pause|resume|stop|turn off) (?:some |the |my )?(?:music|song|spotify)|continue playing)$"))
             return new Reply("Pressing play or pause.", () => Native.Tap(0xB3));
-        if (text == "next" || text == "next song" || text == "skip")
+        if (Regex.IsMatch(text, @"^(?:play (?:the )?)?(?:next|skip)(?: (?:the |this )?(?:song|track|one))?$"))
             return new Reply("Next track.", () => Native.Tap(0xB0));
-        if (text == "previous song" || text == "last song")
+        if (Regex.IsMatch(text, @"^(?:(?:play (?:the )?)?(?:previous|last) (?:song|track)|go back a (?:song|track))$"))
             return new Reply("Previous track.", () => Native.Tap(0xB1));
-        if (text == "lock" || text == "lock my pc" || text == "lock my computer" || text == "lock the pc")
+        if (Regex.IsMatch(text, @"^lock(?: (?:my|the|this) (?:pc|computer|screen))?$"))
             return new Reply("Locking up.", () => Native.LockWorkStation());
-        if (text == "goodbye" || text == "bye" || text == "close" || text == "exit" || text == "quit")
+        if (Regex.IsMatch(text, @"^(?:good)?bye(?: bye)?(?: " + Regex.Escape(Settings.Wake) + ")?$") || text == "close" || text == "exit" || text == "quit")
             return new Reply("Goodbye.", () => Application.Current.Shutdown());
-        if (Regex.IsMatch(text, @"^time$|\b(?:what|the|tell me the) time\b"))
+        var elsewhere = Regex.Match(text, @"\btime (?:is it |now )*in (?!my\b|the (?:morning|evening))(?<p>[\p{L} .'-]{2,40}?)(?: right now| now)?$");
+        if (elsewhere.Success)
+            return new Reply("I only keep local time. Here is " + elsewhere.Groups["p"].Value + ", from the web.", Open("https://www.google.com/search?q=" + Uri.EscapeDataString("time in " + elsewhere.Groups["p"].Value)));
+        if (Regex.IsMatch(text, @"\bday after tomorrow\b"))
+            return new Reply("That's " + DateTime.Now.AddDays(2).ToString("dddd, MMMM d") + ".", null);
+        if (Regex.IsMatch(text, @"\b(?:date|day)\b.*\btomorrow\b|\btomorrow's date\b"))
+            return new Reply("Tomorrow is " + DateTime.Now.AddDays(1).ToString("dddd, MMMM d") + ".", null);
+        if (Regex.IsMatch(text, @"^time$|\b(?:what|the|tell me the) time\b(?! (?:does|do|did|will|should|can|is the|to|of|for)\b)"))
             return new Reply("It's " + DateTime.Now.ToString("h:mm tt") + "." + (DateTime.Now.Hour < 5 ? " I mention it purely as an observation." : ""), null);
         if (Regex.IsMatch(text, @"^date$|\b(?:the|today's) date\b|\bwhat day\b"))
             return new Reply("It's " + DateTime.Now.ToString("dddd, MMMM d") + ".", null);
-        if (text.Contains("status") || text.Contains("how is my pc") || text.Contains("battery"))
+        if (Regex.IsMatch(text, @"\bbattery\b"))
+            return new Reply(Battery() == null ? "This PC has no battery. It lives on the wall." : "The battery is at " + Battery() + " percent.", null);
+        if (Regex.IsMatch(text, @"\b(?:disk|disc|storage|drive) space\b|\bspace (?:is |do i have )?left\b"))
+            return new Reply(new DriveInfo(Path.GetPathRoot(Environment.SystemDirectory)).AvailableFreeSpace / (1L << 30) + " gigabytes free.", null);
+        if (Regex.IsMatch(text, @"^(?:how much )?(?:ram|memory) (?:am i|is|are) (?:using|used|in use)"))
+            return new Reply("Memory is at " + Memory() + " percent.", null);
+        if (text.Contains("status") || text.Contains("how is my pc"))
         {
             var battery = Battery();
             return new Reply(string.Format("Processor at {0:0} percent, memory at {1} percent{2}.", Cpu, Memory(),
                 battery == null ? "" : ", battery at " + battery + " percent"), null);
         }
+        return Unknown(text);
+    }
+
+    static Reply Unknown(string text)
+    {
         return new Reply("That one is beyond me for now. Shall I search the web for it?",
             Open("https://www.google.com/search?q=" + Uri.EscapeDataString(text))) { IsUnknown = true, IsOffer = true };
     }

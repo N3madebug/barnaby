@@ -175,19 +175,32 @@ public class Pc
 
     static int Whole(string number) { return (int)Math.Round(double.Parse(number, CultureInfo.InvariantCulture)); }
 
-    static string Weather(string city)
+    static string Weather(string city, bool isTomorrow)
     {
         string place = Fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name=" + Uri.EscapeDataString(city));
         if (Field(place, "latitude") == "") return "I couldn't find a place called " + city + ".";
         string all = Fetch("https://api.open-meteo.com/v1/forecast?latitude=" + Field(place, "latitude") + "&longitude=" + Field(place, "longitude")
-            + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1");
+            + "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2");
         string now = all.Substring(all.IndexOf("\"current\":", StringComparison.Ordinal)), day = all.Substring(all.IndexOf("\"daily\":", StringComparison.Ordinal));
-        int code = Whole(Field(now, "weather_code"));
-        string sky = code == 0 ? "clear" : code <= 2 ? "partly cloudy" : code == 3 ? "overcast" : code <= 48 ? "foggy" : code <= 57 ? "drizzling" : code <= 67 ? "raining"
-            : code <= 77 ? "snowing" : code <= 82 ? "showery" : code <= 86 ? "snowing" : "stormy";
+        if (isTomorrow)
+        {
+            // Each daily list holds today, then tomorrow.
+            string chance = Second(day, "precipitation_probability_max");
+            return "Tomorrow in " + Field(place, "name") + ": " + Sky(Whole(Second(day, "weather_code"))) + ", " + Whole(Second(day, "temperature_2m_min")) + " to " + Whole(Second(day, "temperature_2m_max"))
+                + " degrees" + (chance == "" ? "." : ", with a " + chance + " percent chance of rain or snow.");
+        }
+        string sky = Sky(Whole(Field(now, "weather_code")));
         string rain = Field(day, "precipitation_probability_max");
         return "It's " + Whole(Field(now, "temperature_2m")) + " degrees and " + sky + " in " + Field(place, "name") + ". Today's range is " + Whole(Field(day, "temperature_2m_min"))
             + " to " + Whole(Field(day, "temperature_2m_max")) + (rain == "" ? "." : ", with a " + rain + " percent chance of rain or snow.");
+    }
+
+    static string Second(string json, string name) { return Regex.Match(json, "\"" + name + "\"\\s*:\\s*\\[[^,\\]]*,\\s*(-?[\\d.]+)").Groups[1].Value; }
+
+    static string Sky(int code)
+    {
+        return code == 0 ? "clear" : code <= 2 ? "partly cloudy" : code == 3 ? "overcast" : code <= 48 ? "foggy" : code <= 57 ? "drizzling" : code <= 67 ? "raining"
+            : code <= 77 ? "snowing" : code <= 82 ? "showery" : code <= 86 ? "snowing" : "stormy";
     }
 
     static string LookUp(string topic)
@@ -216,7 +229,7 @@ public class Pc
         var us = CultureInfo.GetCultureInfo("en-US");
         string text = "Welcome home" + Called + ". It's " + now.ToString("h:mm tt", us) + " on " + now.ToString("dddd", us) + ". ";
         string city = Remembered("city");
-        if (city != "") try { text += Weather(city) + " "; } catch (Exception) { }
+        if (city != "") try { text += Weather(city, false) + " "; } catch (Exception) { }
         var next = brain.Skills.Next();
         text += next == null ? "Nothing is on your list. " : "Next on your list: " + (next.IsTimer ? "a timer" : next.Text) + ". ";
         return text + (Brain.Memory() > 90 ? "The PC is a little short of memory." : "All systems are running nicely.") + (now.Hour < 5 ? " It is, however, absurdly late." : "");
@@ -290,7 +303,7 @@ public class Pc
 
         // Routines
         m = Try(text, @"(?:create|make|add|new) (?:a )?(?:new )?routine (?:called |named )?(?<n>[^:=]+?)\s*(?::|=|to|that|does)\s+(?<c>.+)");
-        if (!m.Success) m = Try(text, @"when i say (?<n>.+?),? (?:then )?(?:do |please )?(?<c>(?:open|close|play|set|minimize|start|launch|volume|mute|timer|search|note)\b.+)");
+        if (!m.Success) m = Try(text, @"when i say (?<n>.+?),? (?:then )?(?:do |please )?(?<c>(?:open|close|play|set|minimize|start|launch|volume|mute|timer|search|note)\b.*)");
         if (m.Success)
         {
             string name = Regex.Replace(m.Groups["n"].Value.Trim(' ', '"', ','), " routine$", "").Replace("=", "");
@@ -323,24 +336,29 @@ public class Pc
             return new Reply(city + ". I'll use that for the weather.", Remember("city", city));
         }
 
+        if (Regex.IsMatch(text, @"^(?:what(?:'s| is) my name|who am i)$")) return new Reply(Name == "" ? "You haven't told me. Say: call me, and then your name." : "You're " + Name + ".", null);
+        if (Regex.IsMatch(text, @"^(?:where do i live|what(?:'s| is) my city)$")) return new Reply(Remembered("city") == "" ? "You haven't told me. Say: I live in, and then the city." : Remembered("city") + ", so you told me.", null);
+
         // Weather and look-ups
-        m = Try(text, @"(?:what(?:'s| is) (?:the )?|how(?:'s| is) (?:the )?|check (?:the )?|tell me (?:the )?|look up (?:the )?|the )?weather(?: like)?(?: today| now| outside)?(?: in (?<c>.+?))?(?: today| now| like)?|(?:what(?:'s| is)|how(?:'s| is)) it (?:like )?outside(?: (?:in|at) (?<c>.+?))?(?: today| now)?|(?:is it|will it)(?: going to| gonna)?(?: be| get)? (?:cold|warm|hot|rain|raining|snow|snowing)(?: outside| today| tomorrow)*(?: (?:in|at) (?<c>.+?))?(?: today)?|do i need (?:an umbrella|a jacket)(?: today)?");
+        m = Try(text, @"(?:what(?:'s| is) (?:the )?|how(?:'s| is) (?:the )?|check (?:the )?|tell me (?:the )?|look up (?:the )?|the )?(?:weather|temperature|forecast)(?: going to be)?(?: like)?(?: for)?(?: today| tomorrow| now| outside)*(?: in (?<c>.+?))?(?: today| tomorrow| now| like| outside)*|how (?:hot|cold|warm) is it(?: outside| today| now)*(?: in (?<c>.+?))?(?: today| now)?|(?:what(?:'s| is)|how(?:'s| is)) it (?:like )?outside(?: (?:in|at) (?<c>.+?))?(?: today| now)?|(?:is it|will it)(?: going to| gonna)?(?: be| get)? (?:cold|warm|hot|rain|raining|snow|snowing)(?: outside| today| tomorrow)*(?: (?:in|at) (?<c>.+?))?(?: today| tomorrow)?|do i need (?:an umbrella|a jacket|a coat)(?: today| tomorrow)?");
         if (m.Success)
         {
+            bool isTomorrow = Regex.IsMatch(text, @"\btomorrow\b");
             string city = m.Groups["c"].Success ? m.Groups["c"].Value : Remembered("city");
             if (city == "") return new Reply("Which city are you in? Say: I live in, and then the city.", null);
-            return new Reply("Checking the sky.", null) { Later = () => Weather(city) };
+            return new Reply("Checking the sky.", null) { Later = () => Weather(city, isTomorrow) };
         }
         m = Try(text, @"(?:look up|wikipedia|read up on|what does wikipedia say about) (?<t>.+)");
         if (m.Success) return new Reply("Looking that up.", null) { Later = () => LookUp(m.Groups["t"].Value) };
 
         // Music
-        m = Try(text, @"play (?!music$|the music$|something on youtube)(?<t>.+?)(?: on spotify)?");
+        m = Try(text, @"play (?!(?:some |the |my )?(?:music|spotify)$|(?:the )?(?:previous|last|next) (?:song|track|one)$|something on youtube)(?:me )?(?:some )?(?<t>.+?)(?: on spotify)?");
         if (m.Success) return new Reply("Here is " + m.Groups["t"].Value + " in Spotify. Press play on the one you like.", Run("spotify:search:" + Uri.EscapeDataString(m.Groups["t"].Value), ""));
-        m = Try(text, @"(?:set |turn |put )?(?:the )?volume (?:to |at )?(?<n>\d{1,3})(?: ?%| percent)?");
+        m = Try(text, @"(?:set |turn |put )?(?:the )?volume (?:to |at )?(?<n>\d{1,3}|max(?:imum)?|full|half)(?: ?%| percent)?");
         if (m.Success)
         {
-            int level = Math.Min(100, int.Parse(m.Groups["n"].Value));
+            string wanted = m.Groups["n"].Value;
+            int level = wanted == "half" ? 50 : char.IsDigit(wanted[0]) ? Math.Min(100, int.Parse(wanted)) : 100;
             return new Reply("Volume at " + level + " percent.", () =>
             {
                 for (int i = 0; i < 50; i++) Native.Tap(0xAE);
@@ -349,6 +367,14 @@ public class Pc
         }
 
         // Windows
+        if (Regex.IsMatch(text, @"^(?:close|quit|exit) (?:all|everything|all (?:my |the )?(?:windows|apps|programs))$"))
+            return new Reply("I'd rather not close everything at once. Say minimize everything, or name one to close.", null);
+        if (Regex.IsMatch(text, @"^(?:exit|leave|close|stop) full ?screen$")) return new Reply("Back to normal.", Press(0x7A));
+        if (Regex.IsMatch(text, @"^(?:open|show(?: me)?) (?:the |my )?(?:last |latest )?screenshots?$"))
+        {
+            string shots = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Barnaby");
+            return Directory.Exists(shots) ? new Reply("Here are your screenshots.", Run(shots, "")) : new Reply("You haven't taken any yet. Say take a screenshot.", null);
+        }
         if (Regex.IsMatch(text, @"^(?:show (?:me )?(?:the |my )?desktop|minimi[sz]e (?:everything|all|all windows)|hide everything|clear the screen)$")) return new Reply("Clearing the view.", () => Shell("MinimizeAll"));
         if (Regex.IsMatch(text, @"^(?:bring (?:everything|it all|my windows) back|restore (?:everything|all windows|windows))$")) return new Reply("As you were.", () => Shell("UndoMinimizeAll"));
         if (Regex.IsMatch(text, @"^minimi[sz]e(?: this| it| the)?(?: window)?$")) return new Reply("Out of the way.", () => ShowWindow(Last, 6));
@@ -373,7 +399,7 @@ public class Pc
         m = Regex.Match(raw, @"^(?:.*?\b" + Regex.Escape(Settings.Wake) + @"[\s,]+)?(?:type|write out)[: ]+(?<t>.+)$", RegexOptions.IgnoreCase);
         if (m.Success) return new Reply("Typing.", () => Type(m.Groups["t"].Value));
 
-        m = Try(text, @"(?:close|quit|exit|shut(?! ?down)) (?:the |my )?(?<a>.+?)(?: app| window| windows)?");
+        m = Try(text, @"(?:close|quit|exit|shut(?! ?(?:down|up)|.* down$)) (?:the |my )?(?<a>.+?)(?: app| window| windows)?");
         if (m.Success && m.Groups["a"].Value != "down")
         {
             var windows = Matching(m.Groups["a"].Value);
@@ -402,7 +428,7 @@ public class Pc
             Run("explorer.exe", "\"search-ms:query=" + Uri.EscapeDataString(m.Groups["f"].Value) + "&crumb=location:" + Uri.EscapeDataString(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)) + "\""));
 
         // Power: always asked first, with a minute to change your mind
-        if (Regex.IsMatch(text, @"^(?:shut ?down|turn off|power off|power down|switch off)(?: the| my)?(?: pc| computer| system| everything)?$"))
+        if (Regex.IsMatch(text, @"^(?:shut ?down|turn off|power off|power down|switch off)(?: the| my)?(?: pc| computer| system| everything)?$|^(?:shut|turn|power) (?:the |my )?(?:pc|computer) (?:down|off)$"))
             return Ask("Shut the PC down in one minute?", Hidden("/s /t 60"));
         if (Regex.IsMatch(text, @"^(?:restart|reboot)(?: the| my)?(?: pc| computer| system)?$")) return Ask("Restart the PC in one minute?", Hidden("/r /t 60"));
         if (Regex.IsMatch(text, @"^(?:cancel|stop|abort) (?:the )?(?:shut ?down|restart|reboot)$")) return new Reply("Cancelled. We stay up.", Hidden("/a"));

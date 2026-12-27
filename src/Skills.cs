@@ -23,7 +23,7 @@ public class Reminder
 
 public class Skills
 {
-    const string Number = @"(?:\d{1,4}(?:[.,]\d+)?|half an?|a|an|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty five|forty|sixty|ninety)";
+    const string Number = @"(?:\d{1,4}(?:[.,]\d+)?(?: and a half)?|half an?|a|an|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty five|forty|sixty|ninety)";
     const string Unit = @"(?:hours?|hrs?|h|minutes?|mins?|min|m|seconds?|secs?|sec|s)\b";
     const string Piece = Number + @"[\s-]*" + Unit + @"(?:\s+and a half)?";
     const string Span = Piece + @"(?:(?:\s*,)?\s*(?:and\s+)?" + Piece + @")*";
@@ -96,9 +96,11 @@ public class Skills
         foreach (Match m in Regex.Matches(text, "(" + Number + @")[\s-]*(" + Unit + @")(\s+and a half)?", RegexOptions.IgnoreCase))
         {
             string word = m.Groups[1].Value.ToLowerInvariant();
-            double amount;
+            double amount, extra = word.EndsWith(" and a half") ? 0.5 : 0;
+            word = word.Replace(" and a half", "");
             if (!Words.TryGetValue(word, out amount))
                 amount = double.Parse(word.Replace(',', '.'), CultureInfo.InvariantCulture);
+            amount += extra;
             if (m.Groups[3].Success) amount += 0.5;
             char unit = char.ToLowerInvariant(m.Groups[2].Value[0]);
             seconds += amount * (unit == 'h' ? 3600 : unit == 'm' ? 60 : 1);
@@ -180,7 +182,7 @@ public class Skills
         string address;
         if (Sites.TryGetValue(wanted, out address))
             return new Reply("Opening " + wanted + ".", Open("https://" + address));
-        wanted = Regex.Replace(wanted, "^https?://", "");
+        wanted = Regex.Replace(Regex.Replace(wanted, "^https?://", ""), @"\s+dot\s+", ".");
         if (Regex.IsMatch(wanted, @"^(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/\S*)?$") && !Regex.IsMatch(wanted, @"\.(?:exe|msi|bat|cmd|txt|lnk)$"))
             return new Reply("Opening " + wanted + ".", Open("https://" + wanted));
         return null;
@@ -192,6 +194,16 @@ public class Skills
         string text = Regex.Replace(raw.Trim().TrimEnd('.', '!', '?', ' '), @"\s+", " ");
         text = Regex.Replace(text, @"^(?:(?:hey|hi|hello|ok|okay|" + Regex.Escape(Settings.Wake) + @"|please|can you|could you)\b[\s,]*)+", "", RegexOptions.IgnoreCase);
         text = Regex.Replace(text, @",? please$", "", RegexOptions.IgnoreCase);
+        // "Half past six" and "quarter to seven" become 6:30 and 6:45.
+        text = Regex.Replace(text, @"\b(?:a )?(half|quarter) (past|to) (\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b", m2 =>
+        {
+            double hour;
+            string said = m2.Groups[3].Value.ToLowerInvariant();
+            if (!double.TryParse(said, out hour)) hour = Array.IndexOf(new[] { "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve" }, said);
+            bool isTo = m2.Groups[2].Value.ToLowerInvariant() == "to", isHalf = m2.Groups[1].Value.ToLowerInvariant() == "half";
+            if (isTo) hour = hour == 1 ? 12 : hour - 1;
+            return (int)hour + ":" + (isHalf ? "30" : isTo ? "45" : "15");
+        }, RegexOptions.IgnoreCase);
         Match m;
 
         m = Try(text, @"(?:search youtube for|youtube) (?<q>.+)|(?:play|search for|search|find) (?<q>.+) on youtube");
@@ -218,8 +230,10 @@ public class Skills
                 File.AppendAllText(noteFile, now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + "  " + note + Environment.NewLine, new UTF8Encoding(true)));
         }
 
+        if (Try(text, @"(?:(?:take|make|add|write)(?: down)?(?: an?)? )?note").Success) return new Reply("What shall I write? Try: note buy milk.", null);
+
         // Looking at and cancelling what is set
-        if (Try(text, @"(?:(?:show|list|read|what are|check)(?: me)?(?: my| the| all)* )?(?:reminders|timers|alarms|reminders and timers)|how long (?:is )?left(?: on (?:my|the) timer)?").Success)
+        if (Try(text, @"(?:(?:show|list|read|what are|check|do i have|are there)(?: me| any)?(?: my| the| all)* )?(?:reminders|timers|alarms|reminders and timers)|how (?:long|much time)(?: is| do i have)? left(?: on (?:my|the) timer)?").Success)
         {
             if (reminders.Count == 0) return new Reply("Nothing is set.", null);
             var shown = reminders.OrderBy(r => r.Due).Take(3).Select(r => r.IsTimer
@@ -271,10 +285,12 @@ public class Skills
         if (!m.Success) return null;
         string rest = Regex.Replace(m.Groups["r"].Value.Trim(), @"^(?:to|about|that|for)\s+", "", RegexOptions.IgnoreCase);
         const string how = "When should I remind you? Try: remind me in 20 minutes to check the oven.";
-        if (Regex.IsMatch(rest, @"\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\bnext (?:week|month|year)\b", RegexOptions.IgnoreCase))
+        if (Regex.IsMatch(rest, @"\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\bnext (?:week|month|year)\b|\bevery (?:day|week|morning|evening|hour)\b|\bin (?:\w+) (?:days?|weeks?|months?)\b", RegexOptions.IgnoreCase))
             return new Reply("I can only set reminders for today or tomorrow by time, or in a number of hours.", null);
         var start = Try(rest, "(?<w>" + When + @")\s*,?\s+(?:(?:to|about|that)\s+)?(?<t>.+)");
         if (!start.Success) start = Try(rest, @"(?<t>.+?)\s+(?<w>" + When + ")");
+        if (!start.Success && Regex.IsMatch(rest, @"^tomorrow\b|\btomorrow$", RegexOptions.IgnoreCase))
+            return new Reply("What time tomorrow? Try: remind me tomorrow at 9 to call Mom.", null);
         if (!start.Success)
             return new Reply(Try(rest, When).Success ? "What about? Try: remind me in 20 minutes to check the oven." : how, null);
 

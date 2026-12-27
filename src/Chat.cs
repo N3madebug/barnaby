@@ -21,11 +21,12 @@ public static class Chat
         Line(@"who are you|what are you|what(?:'s| is) your name|introduce yourself|tell me about yourself",
             "I'm " + Settings.Name + ", your desktop assistant. I look after your apps, timers, reminders and notes, with as much dignity as possible."),
         Line(@"who (?:made|created|built) you", "People who share their code for free. The good parts were my idea."),
-        Line(@"are you (?:real|human|alive|an ai|a robot|there|awake|listening)|can you hear me|do you hear me|you there",
+        Line(@"are you (?:real|human|alive|an ai|a robot|there|awake|listening)|can you hear me|do you hear me|hear me|you there",
             "Here, and listening.", "Present. I can hear you."),
         Line(@"thank you.*|thanks.*|thank you very much|cheers", "My pleasure.", "Not at all.", "Always."),
         Line(@"good morning", "Good morning. Shall we be productive, or shall we have coffee first?"),
         Line(@"good (?:afternoon|evening)", "Good to see you. What can I do?"),
+        Line(@"i(?:'m| am) (?:leaving|going out|off|heading out)(?: now)?", "Enjoy yourself. I'll be here, naturally.", "Safe travels. Say lock my PC if you'd like it locked."),
         Line(@"good ?night", "Good night. I'll keep an eye on things."),
         Line(@"(?:tell me |say )?(?:a |another )?joke|make me laugh|tell me something funny",
             "I would tell you a joke about UDP, but you might not get it.",
@@ -37,7 +38,7 @@ public static class Chat
         Line(@"i love you|do you love me", "I'm very fond of you too, in a strictly professional capacity."),
         Line(@"what are you doing|what(?:'re| are) you up to", "Watching the processor and waiting for instructions. It's more exciting than it sounds."),
         Line(@"sorry|my bad", "Think nothing of it."),
-        Line(@"(?:never ?mind|forget it|nothing|no|nope|stop talking|shut up|be quiet)", "Very well."),
+        Line(@"(?:never ?mind|forget it|nothing|no|nope|stop|stop talking|shut up|be quiet|quiet|silence)", "Very well."),
         Line(@"flip a coin|heads or tails|toss a coin", "Heads.", "Tails."),
         Line(@"roll (?:a |the )?(?:dice|die)", "One.", "Two.", "Three.", "Four.", "Five.", "Six."),
         Line(@"(?:are )?you up", "Always. Sleep is for people with pillows."),
@@ -62,6 +63,15 @@ public static class Chat
     static string Sum(string text)
     {
         const string number = @"(-?\d+(?:\.\d+)?)";
+        // Several numbers added or taken away, one after another.
+        var chain = Regex.Match(text, @"^(?:what(?:'s| is)|calculate|how much is)?\s*(\d+(?:\.\d+)?)(?:\s*(plus|\+|minus|-)\s*(\d+(?:\.\d+)?)){2,}$");
+        if (chain.Success)
+        {
+            double total = double.Parse(chain.Groups[1].Value, CultureInfo.InvariantCulture);
+            for (int i = 0; i < chain.Groups[2].Captures.Count; i++)
+                total += (chain.Groups[2].Captures[i].Value[0] == 'p' || chain.Groups[2].Captures[i].Value == "+" ? 1 : -1) * double.Parse(chain.Groups[3].Captures[i].Value, CultureInfo.InvariantCulture);
+            return "That's " + Math.Round(total, 4).ToString(CultureInfo.InvariantCulture) + ".";
+        }
         var m = Regex.Match(text, @"^(?:what(?:'s| is)|calculate|how much is)?\s*" + number + @"\s*(plus|\+|minus|-|times|x|\*|multiplied by|divided by|over|/|percent of|% of)\s*" + number + "$");
         if (!m.Success) return null;
         double a = double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), b = double.Parse(m.Groups[3].Value, CultureInfo.InvariantCulture), r;

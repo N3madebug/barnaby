@@ -31,15 +31,18 @@ public class Ai : IDisposable
     readonly List<string[]> history = new List<string[]>();
     readonly IntPtr job;
     int brainPort, earPort;
-    volatile bool canThink, canHear, isClosing;
+    volatile bool canThink, canHear, isClosing, isWaking;
 
     public bool CanThink { get { return canThink; } }
+    // Ready, or still loading and worth waiting for.
+    public bool WillThink { get { return canThink || isWaking; } }
     public bool CanHear { get { return canHear; } }
 
     // folder: where whisper and brain live; null for no helpers at all.
     public Ai(string folder)
     {
         if (folder == null) return;
+        isWaking = true;
         SetErrorMode(0x8003);
         job = CreateJobObject(IntPtr.Zero, null);
         var limits = new Limits { Flags = 0x2000 };
@@ -49,13 +52,15 @@ public class Ai : IDisposable
             earPort = Start(folder, @"whisper\whisper-server.exe", @"whisper\model.bin", "-t 6 -l en -ac 768");
             canHear = earPort != 0 && WaitFor(earPort, 60);
             brainPort = Start(folder, @"brain\llama-server.exe", @"brain\model.gguf", "-ngl 99 -c 4096 -np 1 --api-key " + key);
-            if (brainPort == 0 || !WaitFor(brainPort, 60)) return;
+            if (brainPort == 0 || !WaitFor(brainPort, 60)) { isWaking = false; return; }
             // The port opens before the model is loaded; a one-word question also warms it up.
             for (int i = 0; i < 120 && !isClosing && !canThink; i++)
             {
-                try { Chat(new List<string[]> { new[] { "user", "Say ready." } }, 3); canThink = true; }
+                // Both ways of asking are tried once, since the first of each can take half a minute.
+                try { Chat(new List<string[]> { new[] { "user", "Say ready." } }, 3, true); Chat(new List<string[]> { new[] { "user", "I had a good day" } }, 20, false); canThink = true; }
                 catch (Exception) { Thread.Sleep(1000); }
             }
+            isWaking = false;
         }) { IsBackground = true }.Start();
     }
 
@@ -124,12 +129,13 @@ public class Ai : IDisposable
 
     public static string UserName = "";
 
-    static string Manner()
+    static string Manner(bool canCommand)
     {
-        return "You are " + Settings.Name + ", a calm, courteous British AI butler with a dry wit, living on the user's Windows PC. Your words are spoken aloud: answer in one to three short sentences of plain text, with no lists and no emoji. "
-            + "Answer general questions directly and correctly. " + (UserName == "" ? "Never guess the user's gender. " : "Address the user as " + UserName + " now and then. ") + "If you are unsure, say so. You cannot see the screen or the internet, so for news, prices or scores say you cannot look that up, and offer to search the web. "
-            + "It is " + DateTime.Now.ToString("dddd, MMMM d yyyy, h:mm tt") + ".\n"
-            + "If, and only if, the user wants something done on the PC, reply with COMMAND: and exactly one of these: open <app or website> | search for <words> | timer <length> | remind me in <length> to <thing> | remind me at <time> to <thing> | note <text> | volume up | volume down | mute | pause | next song | lock my pc | status | close <app> | switch to <app> | minimize everything | take a screenshot | set volume to <number> | play <song or artist> | weather in <city> | weather | look up <topic> | find file <name> | shut down | restart | sleep\n"
+        string who = "You are " + Settings.Name + ", a calm, courteous British AI butler with a dry wit, living on the user's Windows PC. Your words are spoken aloud: answer in one to three short sentences of plain text, with no lists and no emoji. "
+            + "Answer general questions directly and correctly. Show interest in the person: react to what they said, and ask a short question back when it fits. " + (UserName == "" ? "Never guess the user's gender. " : "Address the user as " + UserName + " now and then. ") + "If you are unsure, say so. You cannot see the screen or the internet, so for news, prices or scores say you cannot look that up, and offer to search the web. "
+            + "It is " + DateTime.Now.ToString("dddd, MMMM d yyyy, h:mm tt") + ".\n";
+        if (!canCommand) return who + "This is a friendly conversation. Do not introduce yourself unless asked, do not offer to do tasks, and never claim to have done something on the PC.";
+        return who + "If, and only if, the user wants something done on the PC, reply with COMMAND: and exactly one of these: open <app or website> | search for <words> | timer <length> | remind me in <length> to <thing> | remind me at <time> to <thing> | note <text> | volume up | volume down | mute | pause | next song | lock my pc | status | close <app> | switch to <app> | minimize everything | take a screenshot | set volume to <number> | play <song or artist> | weather in <city> | weather | look up <topic> | find file <name> | shut down | restart | sleep\n"
             + "Use look up for facts about people, places, films or events that you are not certain of.\n"
             + "Anything else on the PC, such as deleting files, sending messages or buying things, you cannot do: say so. Never claim to have done something.";
     }
@@ -149,10 +155,28 @@ public class Ai : IDisposable
         new[] { "user", "get rid of discord" }, new[] { "assistant", "COMMAND: close discord" },
         new[] { "user", "delete my documents" }, new[] { "assistant", "I can't delete files, and I'm rather glad of it." } };
 
-    string Chat(List<string[]> turns, int length)
+    static readonly string[][] Smalltalk = {
+        new[] { "user", "my sister is visiting tomorrow" }, new[] { "assistant", "How nice. Shall you be playing host, or hiding the good biscuits?" },
+        new[] { "user", "what do you think about chess" }, new[] { "assistant", "A splendid game. I admire anything where the butler moves diagonally. Do you play?" },
+        new[] { "user", "you got that wrong" }, new[] { "assistant", "My apologies. Say it once more and I shall do better." } };
+
+    static bool IsWish(string text)
     {
-        var all = new List<string[]> { new[] { "system", Manner() } };
-        all.AddRange(Examples);
+        return Regex.IsMatch(text.ToLowerInvariant(), @"\b(?:loud|quiet|hear|volume|sound|music|song|open|close|play (?!with)|remind|forget|timer|alarm|wake|get up|note|weather|umbrella|coat|rain\w*|cold|hot|search|look up|find|screenshot|shut|restart|lock|window|tab|browser|bright\w*)\b");
+    }
+
+    // Someone telling Barnaby something, or asking about him, rather than asking for something to be done.
+    public static bool IsConversation(string text)
+    {
+        text = text.ToLowerInvariant().Replace("\u2019", "'");
+        if (IsWish(text) && !Regex.IsMatch(text, @"^(?:do|are|have) you\b|^what do you think")) return false;
+        return Regex.IsMatch(text, @"^(?:(?:well|so|but|and|oh|no|yes|yeah|hey|hi) )*(?:i(?:'m| am|'ve)?|my|me and|we|we're|you|you're|your|he|she|they|it's|it was|that's|that is|that was|this is|do you|are you|have you|did you|can we|could we|(?:can you |could you )?help me (?:with|understand|decide|learn)|let's|talk|what do you think|what are you|what(?:'s| is) your|what should i|which do you|why (?:are|do|did|can't|don't) you|how (?:are|do|old are) you|tell me about you\w*|nice|cool|ok|okay|lol|haha|really|wow)\b(?! need to (?:go|write) to\b)");
+    }
+
+    string Chat(List<string[]> turns, int length, bool canCommand)
+    {
+        var all = new List<string[]> { new[] { "system", Manner(canCommand) } };
+        all.AddRange(canCommand ? Examples : Smalltalk);
         all.AddRange(turns);
         string body = "{\"max_tokens\":" + length + ",\"temperature\":0.5,\"messages\":[" + string.Join(",", all.Select(t => "{\"role\":\"" + t[0] + "\",\"content\":" + Quote(t[1]) + "}")) + "]}";
         return Field(Post("http://127.0.0.1:" + brainPort + "/v1/chat/completions", "application/json; charset=utf-8", Encoding.UTF8.GetBytes(body), key, 40), "content");
@@ -161,9 +185,23 @@ public class Ai : IDisposable
     // Remembers the last few exchanges, in memory only.
     public string Ask(string text)
     {
+        // "It is maths" after "what subject?" carries the conversation on.
+        bool isTalk = IsConversation(text) || (wasTalk && text.Split(' ').Length <= 4 && !IsWish(text));
+        wasTalk = isTalk;
+        return Ask(text, !isTalk);
+    }
+
+    bool wasTalk;
+
+    // canCommand false: words only, whatever the model would like to do.
+    public string Ask(string text, bool canCommand)
+    {
+        while (!canThink && isWaking && !isClosing) Thread.Sleep(200);
+        if (!canThink) return "";
         List<string[]> turns;
         lock (history) turns = history.Concat(new[] { new[] { "user", text } }).ToList();
-        string reply = Chat(turns, 160);
+        string reply = Chat(turns, 160, canCommand);
+        if (!canCommand && reply.Contains("COMMAND:")) reply = "I'm listening. Do go on.";
         lock (history)
         {
             history.Add(new[] { "user", text });
