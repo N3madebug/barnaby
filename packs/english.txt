@@ -1,0 +1,17 @@
+# Extra English phrases. The left side is what someone says, the right side is what Barnaby does.
+#
+#   (a|b)     either one           [the]     may be left out
+#   {what}    any words            ;         then
+#   say: A | B                     answers with one of these
+#
+# The right side can use any command from docs/COMMANDS.md.
+
+(gimme|give me|i want|i need) some (music|tunes) = open spotify
+(it is|it's) too loud = volume down
+(it is|it's) too quiet = volume up
+i can (barely|hardly) hear {what} = volume up
+(what have i got|anything) on [my list] today = reminders
+(jot|scribble) down {what} = note {what}
+time for tea = timer 4 minutes
+movie night = open netflix; set volume to 60
+(tell me a|got a) fun fact = say: Octopuses have three hearts. | Honey doesn't spoil if it's kept sealed. | A day on Venus is longer than its year.

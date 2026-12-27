@@ -1,0 +1,66 @@
+# Slovenčina. Funguje pri písaní; počúvanie zatiaľ rozumie iba angličtine.
+# (Slovak, for typed commands. Listening only understands English for now.)
+# Dĺžne a mäkčene netreba písať: "otvor nastavenia" aj "otvor kalkulačku" fungujú oboma spôsobmi.
+
+# Pozdravy
+(ahoj|cau|nazdar|dobry den) = say: Ahoj. Čo pre teba môžem urobiť?
+(ako sa mas|ako sa mate) = say: Výborne, ďakujem. A ty?
+(dakujem|diky|vdaka) = say: Niet za čo.
+(kto si|ako sa volas) = say: Som Barnaby, tvoj pomocník v počítači.
+pomoc = help
+
+# Programy a okná
+otvor (kalkulacku|kalkulacka) = open calculator
+otvor (poznamkovy blok|notepad) = open notepad
+otvor nastavenia = open settings
+otvor prehliadac = open browser
+otvor (stiahnute|stiahnute subory) = open downloads
+otvor dokumenty = open documents
+otvor obrazky = open pictures
+(otvor|spusti|zapni) {co} = open {co}
+(zavri|vypni) (pocitac|pc) = shut down
+zavri (okno|toto okno) = close this window
+zavri kartu = close tab
+nova karta = new tab
+zavri {co} = close {co}
+(prepni na|prejdi na) {co} = switch to {co}
+(minimalizuj vsetko|ukaz plochu) = minimize everything
+co je otvorene = what's open
+(urob|sprav) (screenshot|snimku obrazovky) = take a screenshot
+
+# Zvuk a hudba
+(hlasnejsie|zosilni|pridaj zvuk) = volume up
+(tichsie|stis|stlm|uber zvuk) = volume down
+hlasitost [na] {cislo} = set volume to {cislo}
+(vypni|zapni) zvuk = mute
+(pauza|pozastav [hudbu]) = pause
+(dalsia|dalsia pesnicka) = next song
+(predosla|predchadzajuca) pesnicka = previous song
+(hraj|pusti|zahraj) {co} = play {co}
+
+# Čas a poznámky
+(kolko je hodin|kolko je) = what time is it
+(aky je dnes den|co je dnes) = what day is it
+(casovac|minutka) [na] {n} (minuta|minuty|minut|min) = timer {n} minutes
+(casovac|minutka) [na] {n} (sekunda|sekundy|sekund|s) = timer {n} seconds
+(casovac|minutka) [na] {n} (hodina|hodiny|hodin|h) = timer {n} hours
+(pripomen|pripomen mi) o {n} (minutu|minuty|minut|min) {co} = remind me in {n} minutes to {co}
+(pripomen|pripomen mi) o {n} (hodinu|hodiny|hodin|h) {co} = remind me in {n} hours to {co}
+(pripomienky|moje pripomienky) = reminders
+zrus (casovac|minutku) = cancel timer
+(poznamka|zapis|zapis si) {co} = note {co}
+(poznamky|moje poznamky) = notes
+
+# Informácie
+(pocasie|ake je pocasie|ake bude pocasie) = weather
+[ake je] pocasie v {kde} = weather in {kde}
+(byvam v|moje mesto je) {kde} = i live in {kde}
+(hladaj|vyhladaj|najdi na internete) {co} = search for {co}
+(kto je|kto bol|kto bola|co je to) {co} = look up {co}
+(stav|ako sa ma pocitac) = status
+
+# Vypnutie: vždy sa najprv opýta
+(zamkni|zamkni pocitac) = lock my pc
+(restartuj|restartuj pocitac) = restart
+(uspi|uspi pocitac) = sleep
+zrus vypnutie = cancel shutdown
