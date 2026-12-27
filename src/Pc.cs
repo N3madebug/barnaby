@@ -302,12 +302,14 @@ public class Pc
             return new Reply("Running diagnostics.", null) { Later = Diagnostic, IsGrand = true };
 
         // Routines
-        m = Try(text, @"(?:create|make|add|new) (?:a )?(?:new )?routine (?:called |named )?(?<n>[^:=]+?)\s*(?::|=|to|that|does)\s+(?<c>.+)");
-        if (!m.Success) m = Try(text, @"when i say (?<n>.+?),? (?:then )?(?:do |please )?(?<c>(?:open|close|play|set|minimize|start|launch|volume|mute|timer|search|note)\b.*)");
+        // The commas tell the steps apart; when speech leaves them out, each new verb starts a step.
+        string listed = Regex.Replace(raw.Trim().TrimEnd('.', '!', '?').ToLower(), @"\s+", " ");
+        m = Try(listed, @"(?:create|make|add|new) (?:a )?(?:new )?routine (?:called |named )?(?<n>[^:=]+?)(?:\s*(?::|=|\bto|\bthat|\bdoes)\s+|\s+(?=(?:open|close|launch|play|set|minimi[sz]e|mute)\b))(?<c>.+)");
+        if (!m.Success) m = Try(listed, @"when i say (?<n>.+?),? (?:then )?(?:do |please )?(?<c>(?:open|close|play|set|minimize|start|launch|volume|mute|timer|search|note)\b.*)");
         if (m.Success)
         {
             string name = Regex.Replace(m.Groups["n"].Value.Trim(' ', '"', ','), " routine$", "").Replace("=", "");
-            string does = Regex.Replace(m.Groups["c"].Value, @"\s*(?:;|,? and then |,? then |,? and |, )\s*", "; ");
+            string does = Regex.Replace(m.Groups["c"].Value, @"\s*(?:;|,? and then |,? then |,? and |, |\s(?=(?:open|close|launch|set volume|minimi[sz]e|mute)\b))\s*", "; ");
             return Ask("Routine " + name + " would do this: " + does + ". Shall I save it?", () =>
                 File.AppendAllText(RoutineFile, name + " = " + does + "\r\n", Encoding.UTF8));
         }
