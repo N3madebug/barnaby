@@ -1,0 +1,48 @@
+# Čeština (Czech), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+nápověda = help
+(otevři|spusť) kalkulačku = open calculator
+otevři nastavení = open settings
+otevři prohlížeč = open browser
+otevři stažené [soubory] = open downloads
+(otevři|spusť) {x} = open {x}
+zavři (toto okno|tohle okno) = close this window
+nový panel = new tab
+zavři (panel|kartu) = close tab
+zavři {x} = close {x}
+(minimalizuj všechno|ukaž plochu) = minimize everything
+(snímek obrazovky|udělej snímek obrazovky) = take a screenshot
+
+# Sound and music
+(hlasitěji|zesil|přidej zvuk) = volume up
+(potichu|ztiš|zeslab|uber zvuk) = volume down
+hlasitost [na] {n} = set volume to {n}
+(vypni zvuk|zapni zvuk|ztlum) = mute
+(pozastav|pozastav hudbu) = pause
+další (písnička|píseň|skladba) = next song
+předchozí (písnička|píseň|skladba) = previous song
+(přehraj|zahraj) {x} = play {x}
+
+# Time and notes
+(kolik je hodin|kolik je) = what time is it
+(jaký je dnes den|kolikátého je dnes) = what day is it
+(časovač|minutka) [na] {n} (minutu|minuty|minut) = timer {n} minutes
+připomeň mi za {n} (minutu|minuty|minut) {x} = remind me in {n} minutes to {x}
+zruš (časovač|minutku) = cancel timer
+(poznámka|zapiš si|zapiš) {x} = note {x}
+(poznámky|moje poznámky) = notes
+
+# Information
+(počasí|jaké je počasí|jaké bude počasí) = weather
+[jaké je] počasí v {x} = weather in {x}
+(najdi na internetu|vyhledej|hledej) {x} = search for {x}
+(kdo byla|kdo byl|kdo je) {x} = look up {x}
+
+# Power: Barnaby asks first
+vypni počítač = shut down
+restartuj počítač = restart
+uspi počítač = sleep
+zamkni počítač = lock my pc

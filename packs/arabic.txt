@@ -1,0 +1,48 @@
+# العربية (Arabic), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+مساعدة = help
+افتح الآلة الحاسبة = open calculator
+افتح الإعدادات = open settings
+افتح المتصفح = open browser
+افتح التنزيلات = open downloads
+(شغل برنامج|افتح) {x} = open {x}
+أغلق (النافذة|هذه النافذة) = close this window
+علامة تبويب جديدة = new tab
+أغلق علامة التبويب = close tab
+أغلق {x} = close {x}
+(صغر كل النوافذ|أظهر سطح المكتب) = minimize everything
+(لقطة شاشة|خذ لقطة شاشة) = take a screenshot
+
+# Sound and music
+(ارفع الصوت|أعلى) = volume up
+(اخفض الصوت|أخفض) = volume down
+(اضبط الصوت على|الصوت) {n} = set volume to {n}
+(اكتم الصوت|كتم الصوت) = mute
+(إيقاف مؤقت|أوقف الموسيقى) = pause
+الأغنية التالية = next song
+الأغنية السابقة = previous song
+شغل {x} = play {x}
+
+# Time and notes
+كم الساعة [الآن] = what time is it
+(ما هو اليوم|ما تاريخ اليوم) = what day is it
+مؤقت {n} (دقيقة|دقائق) = timer {n} minutes
+ذكرني بعد {n} (دقيقة|دقائق) {x} = remind me in {n} minutes to {x}
+ألغ المؤقت = cancel timer
+(اكتب ملاحظة|ملاحظة) {x} = note {x}
+(ملاحظات|ملاحظاتي) = notes
+
+# Information
+(الطقس|كيف الطقس) = weather
+(كيف الطقس|الطقس) في {x} = weather in {x}
+(ابحث عن|بحث) {x} = search for {x}
+(من هو|من هي) {x} = look up {x}
+
+# Power: Barnaby asks first
+(أطفئ الكمبيوتر|أوقف تشغيل الكمبيوتر) = shut down
+أعد تشغيل الكمبيوتر = restart
+(وضع السكون|ضع الكمبيوتر في وضع السكون) = sleep
+(اقفل الكمبيوتر|قفل الشاشة) = lock my pc

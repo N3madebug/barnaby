@@ -55,7 +55,9 @@ who is the best cat = say: Mittens. | Mittens, obviously.
 
 A phrase only ever stands for commands Barnaby already has, so a pack from a stranger can't make it do anything new. If one of the commands is risky, Barnaby still asks first or skips it.
 
-Languages work the same way. [Slovak](packs/slovak.txt) is the first: type "otvor kalkulačku" or "časovač na 5 minút". Listening understands English only for now, and so do most spoken answers.
+Languages work the same way: type "otvor kalkulačku", "Wie spät ist es?" or "電卓を開いて". There are [packs](packs) for Arabic, Chinese, Czech, Danish, Dutch, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Romanian, Russian, Slovak, Spanish, Swedish, Turkish, Ukrainian and Vietnamese. All but Slovak were written with the help of AI, so corrections from native speakers are very welcome.
+
+Listening understands English only for now, and most answers are in English too.
 
 ## Privacy and safety
 

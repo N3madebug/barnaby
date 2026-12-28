@@ -1,0 +1,48 @@
+# Français (French), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+aide = help
+ouvre [la] calculatrice = open calculator
+ouvre [les] paramètres = open settings
+ouvre [le] navigateur = open browser
+ouvre [les] téléchargements = open downloads
+(ouvre|lance) {x} = open {x}
+ferme (la|cette) fenêtre = close this window
+(nouvel onglet|ouvre un nouvel onglet) = new tab
+ferme l'onglet = close tab
+ferme {x} = close {x}
+(réduis tout|affiche le bureau) = minimize everything
+(capture d'écran|fais une capture d'écran) = take a screenshot
+
+# Sound and music
+(plus fort|monte le son) = volume up
+(moins fort|baisse le son) = volume down
+[mets le] volume à {n} = set volume to {n}
+(coupe le son|remets le son) = mute
+(pause|mets en pause) = pause
+(chanson suivante|musique suivante) = next song
+(chanson précédente|musique précédente) = previous song
+(joue|mets) {x} = play {x}
+
+# Time and notes
+(quelle heure est-il|quelle heure il est|il est quelle heure) = what time is it
+(quel jour sommes-nous|on est quel jour|quelle est la date) = what day is it
+(minuterie|minuteur) [de] {n} (minute|minutes) = timer {n} minutes
+rappelle-moi dans {n} (minute|minutes) [de] {x} = remind me in {n} minutes to {x}
+annule (le minuteur|la minuterie) = cancel timer
+(prends note|note) {x} = note {x}
+(notes|mes notes) = notes
+
+# Information
+(météo|quel temps fait-il) = weather
+(quel temps fait-il|météo) à {x} = weather in {x}
+(recherche|cherche) {x} = search for {x}
+(qui était|c'est qui|qui est) {x} = look up {x}
+
+# Power: Barnaby asks first
+(éteins l'ordinateur|éteins le pc) = shut down
+(redémarre|redémarre l'ordinateur|redémarre le pc) = restart
+(mets en veille|mise en veille) = sleep
+(verrouille|verrouille l'ordinateur|verrouille le pc) = lock my pc

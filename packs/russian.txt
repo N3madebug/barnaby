@@ -1,0 +1,48 @@
+# Русский (Russian), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+помощь = help
+открой калькулятор = open calculator
+открой настройки = open settings
+открой браузер = open browser
+открой загрузки = open downloads
+(запусти|открой) {x} = open {x}
+закрой окно = close this window
+новая вкладка = new tab
+закрой вкладку = close tab
+закрой {x} = close {x}
+(сверни все|покажи рабочий стол) = minimize everything
+(снимок экрана|сделай снимок экрана|сделай скриншот) = take a screenshot
+
+# Sound and music
+(громче|сделай громче) = volume up
+(тише|сделай тише) = volume down
+громкость [на] {n} = set volume to {n}
+(выключи звук|включи звук) = mute
+(пауза|поставь на паузу) = pause
+следующая песня = next song
+предыдущая песня = previous song
+(включи|сыграй) {x} = play {x}
+
+# Time and notes
+(который час|сколько времени) = what time is it
+(какой сегодня день|какое сегодня число) = what day is it
+таймер на {n} (минуту|минуты|минут) = timer {n} minutes
+напомни [мне] через {n} (минуту|минуты|минут) {x} = remind me in {n} minutes to {x}
+(отмени таймер|останови таймер) = cancel timer
+(заметка|запиши) {x} = note {x}
+(заметки|мои заметки) = notes
+
+# Information
+(какая погода|погода сегодня) = weather
+(какая погода|погода) в городе {x} = weather in {x}
+(найди в интернете|найди|поищи) {x} = search for {x}
+(кто такой|кто такая|кем была|кем был) {x} = look up {x}
+
+# Power: Barnaby asks first
+выключи компьютер = shut down
+перезагрузи компьютер = restart
+(спящий режим|переведи компьютер в спящий режим) = sleep
+заблокируй компьютер = lock my pc

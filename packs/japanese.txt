@@ -1,0 +1,49 @@
+# 日本語 (Japanese), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+(ヘルプ|助けて) = help
+(電卓|計算機)を(開いて|開く|起動して) = open calculator
+設定を(開いて|開く) = open settings
+ブラウザを(開いて|開く) = open browser
+ダウンロードを(開いて|開く) = open downloads
+{x}を(開いて|開く|起動して|起動) = open {x}
+(ウィンドウ|このウィンドウ)を閉じて = close this window
+新しいタブ(を開いて|) = new tab
+タブを閉じて = close tab
+{x}を(閉じて|閉じる|終了して) = close {x}
+(全部最小化して|すべて最小化|デスクトップを表示) = minimize everything
+(スクリーンショット|スクショ)(を撮って|撮って|) = take a screenshot
+
+# Sound and music
+(音量を上げて|音を大きくして) = volume up
+(音量を下げて|音を小さくして) = volume down
+音量を{n}(に|にして) = set volume to {n}
+(ミュート|消音)(して|) = mute
+(一時停止|音楽を止めて)(して|) = pause
+次の曲 = next song
+前の曲 = previous song
+{x}を(再生して|再生|流して) = play {x}
+
+# Time and notes
+(今何時|今何時ですか|何時ですか) = what time is it
+(今日は何日|今日は何曜日|今日は何日ですか|今日は何曜日ですか) = what day is it
+タイマー[ ]{n}分 = timer {n} minutes
+{n}分タイマー = timer {n} minutes
+{n}分後に{x}を思い出させて = remind me in {n} minutes to {x}
+タイマーを(キャンセル|キャンセルして|止めて) = cancel timer
+(メモ|メモして)( |　|:|：){x} = note {x}
+(メモ一覧|メモを見せて) = notes
+
+# Information
+(天気|今日の天気|天気は) = weather
+{x}の天気 = weather in {x}
+{x}を(検索|検索して|調べて) = search for {x}
+{x}(とは|とは誰|って誰) = look up {x}
+
+# Power: Barnaby asks first
+(パソコンを|pcを)(シャットダウンして|切って|シャットダウン) = shut down
+(パソコンを|pcを|)再起動(して|) = restart
+(パソコンを|pcを)スリープ(にして|) = sleep
+(パソコンを|pcを|画面を)ロック(して|) = lock my pc

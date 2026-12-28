@@ -1,0 +1,49 @@
+# 한국어 (Korean), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+(도움말|도와줘) = help
+계산기 (열어|열어줘|켜줘) = open calculator
+설정 (열어|열어줘) = open settings
+브라우저 (열어|열어줘) = open browser
+다운로드 (열어|열어줘) = open downloads
+{x} (열어|열어줘|실행해|실행해줘) = open {x}
+(이 창|창) (닫아|닫아줘) = close this window
+새 탭 [열어줘] = new tab
+탭 (닫아|닫아줘) = close tab
+{x} (닫아|닫아줘|종료해줘) = close {x}
+(모두 최소화|바탕화면 보여줘) = minimize everything
+(스크린샷|스크린샷 찍어줘) = take a screenshot
+
+# Sound and music
+(소리 키워|소리 키워줘|볼륨 높여줘) = volume up
+(소리 줄여|소리 줄여줘|볼륨 낮춰줘) = volume down
+볼륨 {n} [으로] = set volume to {n}
+(음소거|음소거 해제) = mute
+(일시정지|음악 멈춰) = pause
+다음 (곡|노래) = next song
+이전 (곡|노래) = previous song
+{x} (틀어줘|재생해줘|재생) = play {x}
+
+# Time and notes
+(지금 몇 시야|몇 시야|지금 몇 시) = what time is it
+(오늘 며칠이야|오늘 무슨 요일이야) = what day is it
+타이머 {n}분 = timer {n} minutes
+{n}분 타이머 = timer {n} minutes
+{n}분 (뒤에|후에) {x} 알려줘 = remind me in {n} minutes to {x}
+타이머 (취소|취소해줘) = cancel timer
+(메모해줘|메모) {x} = note {x}
+(메모 보기|메모 보여줘|내 메모) = notes
+
+# Information
+(날씨|오늘 날씨|날씨 어때) = weather
+{x} 날씨 = weather in {x}
+{x} (검색|검색해|검색해줘) = search for {x}
+{x} (누구야|누구예요) = look up {x}
+
+# Power: Barnaby asks first
+(컴퓨터 꺼|컴퓨터 꺼줘) = shut down
+(다시 시작|컴퓨터 다시 시작해줘|재부팅) = restart
+(절전 모드|컴퓨터 절전 모드) = sleep
+(컴퓨터 잠가|컴퓨터 잠가줘|화면 잠금) = lock my pc

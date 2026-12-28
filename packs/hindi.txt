@@ -1,0 +1,48 @@
+# हिन्दी (Hindi), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+मदद = help
+कैलकुलेटर खोलो = open calculator
+सेटिंग्स खोलो = open settings
+ब्राउज़र खोलो = open browser
+डाउनलोड खोलो = open downloads
+{x} (खोलो|खोलिए) = open {x}
+(विंडो बंद करो|यह विंडो बंद करो) = close this window
+नया टैब [खोलो] = new tab
+टैब बंद करो = close tab
+{x} बंद (करो|कीजिए) = close {x}
+(सब मिनिमाइज़ करो|डेस्कटॉप दिखाओ) = minimize everything
+(स्क्रीनशॉट|स्क्रीनशॉट लो) = take a screenshot
+
+# Sound and music
+आवाज़ बढ़ाओ = volume up
+आवाज़ (कम करो|घटाओ) = volume down
+(वॉल्यूम|आवाज़) {n} [करो] = set volume to {n}
+(म्यूट|म्यूट करो) = mute
+(रोको|गाना रोको) = pause
+अगला गाना = next song
+पिछला गाना = previous song
+{x} (बजाओ|चलाओ) = play {x}
+
+# Time and notes
+(समय क्या है|कितने बजे हैं|समय क्या हुआ है) = what time is it
+(आज कौन सा दिन है|आज क्या तारीख है) = what day is it
+{n} मिनट का टाइमर [लगाओ] = timer {n} minutes
+{n} मिनट में याद दिलाना {x} = remind me in {n} minutes to {x}
+टाइमर रद्द करो = cancel timer
+(नोट करो|नोट) {x} = note {x}
+(नोट्स|मेरे नोट्स) = notes
+
+# Information
+(मौसम|मौसम कैसा है) = weather
+{x} (में मौसम|का मौसम) = weather in {x}
+(सर्च करो|खोजो) {x} = search for {x}
+{x} कौन (है|हैं|था|थे) = look up {x}
+
+# Power: Barnaby asks first
+कंप्यूटर बंद करो = shut down
+कंप्यूटर रीस्टार्ट करो = restart
+कंप्यूटर स्लीप करो = sleep
+कंप्यूटर लॉक करो = lock my pc

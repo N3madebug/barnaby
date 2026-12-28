@@ -1,0 +1,48 @@
+# Suomi (Finnish), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+apua = help
+avaa laskin = open calculator
+avaa asetukset = open settings
+avaa selain = open browser
+avaa lataukset = open downloads
+(käynnistä|avaa) {x} = open {x}
+sulje ikkuna = close this window
+uusi välilehti = new tab
+sulje välilehti = close tab
+sulje {x} = close {x}
+(pienennä kaikki|näytä työpöytä) = minimize everything
+(kuvakaappaus|ota kuvakaappaus) = take a screenshot
+
+# Sound and music
+(kovemmalle|lisää ääntä) = volume up
+(hiljemmalle|vähennä ääntä) = volume down
+äänenvoimakkuus {n} = set volume to {n}
+(mykistä|poista mykistys) = mute
+(tauko|pysäytä musiikki) = pause
+seuraava kappale = next song
+edellinen kappale = previous song
+(toista|soita) {x} = play {x}
+
+# Time and notes
+(paljonko kello on|mitä kello on) = what time is it
+(mikä päivä tänään on|mikä päivä on) = what day is it
+ajastin {n} (minuutti|minuuttia) = timer {n} minutes
+muistuta minua {n} minuutin (päästä|kuluttua) {x} = remind me in {n} minutes to {x}
+peruuta ajastin = cancel timer
+(kirjoita muistiin|muistiinpano) {x} = note {x}
+(muistiinpanot|omat muistiinpanot) = notes
+
+# Information
+(sää|millainen sää on) = weather
+sää paikassa {x} = weather in {x}
+(hae netistä|etsi) {x} = search for {x}
+(kuka oli|kuka on) {x} = look up {x}
+
+# Power: Barnaby asks first
+sammuta (tietokone|kone) = shut down
+käynnistä (tietokone|kone) uudelleen = restart
+(lepotila|laita kone lepotilaan) = sleep
+lukitse (tietokone|kone) = lock my pc

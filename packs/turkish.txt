@@ -1,0 +1,48 @@
+# Türkçe (Turkish), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+yardım = help
+hesap makinesini aç = open calculator
+ayarları aç = open settings
+tarayıcıyı aç = open browser
+indirilenleri aç = open downloads
+{x} aç = open {x}
+(pencereyi kapat|bu pencereyi kapat) = close this window
+(yeni sekme|yeni sekme aç) = new tab
+sekmeyi kapat = close tab
+{x} kapat = close {x}
+(hepsini küçült|masaüstünü göster) = minimize everything
+(ekran görüntüsü|ekran görüntüsü al) = take a screenshot
+
+# Sound and music
+(sesi aç|sesi yükselt) = volume up
+(sesi kıs|sesi azalt) = volume down
+(sesi şuna ayarla|ses seviyesi) {n} = set volume to {n}
+(sesi kapat|sessize al) = mute
+(duraklat|müziği duraklat) = pause
+sonraki şarkı = next song
+önceki şarkı = previous song
+{x} çal = play {x}
+
+# Time and notes
+saat kaç = what time is it
+(bugün günlerden ne|bugün ne günü) = what day is it
+{n} dakika (zamanlayıcı|sayaç) [kur] = timer {n} minutes
+{n} dakika sonra {x} hatırlat = remind me in {n} minutes to {x}
+(zamanlayıcıyı iptal et|sayacı iptal et) = cancel timer
+not al {x} = note {x}
+(notlar|notlarım) = notes
+
+# Information
+(hava durumu|hava nasıl) = weather
+{x} hava durumu = weather in {x}
+(internette ara|ara) {x} = search for {x}
+{x} kimdir = look up {x}
+
+# Power: Barnaby asks first
+bilgisayarı kapat = shut down
+bilgisayarı yeniden başlat = restart
+bilgisayarı uyut = sleep
+bilgisayarı kilitle = lock my pc

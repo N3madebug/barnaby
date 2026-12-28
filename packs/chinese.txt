@@ -1,0 +1,51 @@
+# 中文 (Chinese), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+(帮助|幫助) = help
+(打开|打開|开启)(计算器|計算機|小算盤) = open calculator
+(打开|打開)(设置|設定) = open settings
+(打开|打開)(浏览器|瀏覽器) = open browser
+(打开|打開)(下载|下載)(文件夹|資料夾|) = open downloads
+(打开|打開|启动|啟動){x} = open {x}
+(关闭|關閉)(窗口|視窗|这个窗口|這個視窗) = close this window
+(新标签页|新分頁|新建标签页|打开新标签页) = new tab
+(关闭|關閉)(标签页|分頁) = close tab
+(关闭|關閉){x} = close {x}
+(全部最小化|显示桌面|顯示桌面) = minimize everything
+(截图|截圖|截屏|螢幕截圖) = take a screenshot
+
+# Sound and music
+(大声一点|大聲一點|调高音量|調高音量) = volume up
+(小声一点|小聲一點|调低音量|調低音量) = volume down
+音量(调到|調到|){n} = set volume to {n}
+(静音|靜音|取消静音|取消靜音) = mute
+(暂停|暫停)(音乐|音樂|) = pause
+下一首(歌|) = next song
+上一首(歌|) = previous song
+播放{x} = play {x}
+
+# Time and notes
+(现在几点|現在幾點|几点了|幾點了)(了|) = what time is it
+(今天几号|今天幾號|今天星期几|今天星期幾) = what day is it
+{n}分钟计时器 = timer {n} minutes
+{n}分鐘計時器 = timer {n} minutes
+计时{n}分钟 = timer {n} minutes
+計時{n}分鐘 = timer {n} minutes
+{n}(分钟后|分鐘後)提醒我{x} = remind me in {n} minutes to {x}
+(取消计时器|取消計時器) = cancel timer
+(记录|記錄|记一下|記一下)( |:|：|){x} = note {x}
+(我的笔记|我的筆記|笔记|筆記) = notes
+
+# Information
+(天气|天氣)(怎么样|怎麼樣|) = weather
+{x}(的|)(天气|天氣) = weather in {x}
+(搜索|搜尋|搜一下){x} = search for {x}
+{x}是(谁|誰) = look up {x}
+
+# Power: Barnaby asks first
+(关机|關機|关闭电脑|關閉電腦) = shut down
+(重启|重新啟動|重启电脑|重新启动)(電腦|) = restart
+(睡眠|电脑睡眠|電腦睡眠) = sleep
+(锁屏|鎖定電腦|锁定电脑) = lock my pc

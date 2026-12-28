@@ -1,0 +1,48 @@
+# Español (Spanish), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+ayuda = help
+abre [la] calculadora = open calculator
+abre [la] configuración = open settings
+abre [el] navegador = open browser
+abre [las] descargas = open downloads
+(inicia|abre) {x} = open {x}
+cierra (la|esta) ventana = close this window
+(nueva pestaña|abre una nueva pestaña) = new tab
+cierra (la|esta) pestaña = close tab
+cierra {x} = close {x}
+(minimiza todo|muestra el escritorio) = minimize everything
+(captura de pantalla|haz una captura|haz una captura de pantalla) = take a screenshot
+
+# Sound and music
+(sube el volumen|más alto) = volume up
+(baja el volumen|más bajo) = volume down
+[pon el] volumen [al|a] {n} = set volume to {n}
+(silencio|silencia|quita el sonido) = mute
+(pausa|pausa la música) = pause
+(siguiente canción|canción siguiente) = next song
+(canción anterior|anterior canción) = previous song
+(reproduce|toca|pon) {x} = play {x}
+
+# Time and notes
+qué hora es = what time is it
+(qué día es hoy|qué fecha es hoy) = what day is it
+temporizador [de] {n} (minuto|minutos) = timer {n} minutes
+recuérdame en {n} (minuto|minutos) [que] {x} = remind me in {n} minutes to {x}
+cancela el temporizador = cancel timer
+(apunta|anota|nota) {x} = note {x}
+(notas|mis notas) = notes
+
+# Information
+(el tiempo|qué tiempo hace|clima) = weather
+(qué tiempo hace|clima) en {x} = weather in {x}
+(buscar|busca) {x} = search for {x}
+(quién fue|quién era|quién es) {x} = look up {x}
+
+# Power: Barnaby asks first
+apaga (el ordenador|la computadora|el pc) = shut down
+reinicia (el ordenador|la computadora|el pc) = restart
+(suspende|suspende el ordenador|suspende la computadora) = sleep
+bloquea (el ordenador|la computadora|el pc) = lock my pc

@@ -1,0 +1,48 @@
+# Bahasa Indonesia (Indonesian), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+bantuan = help
+buka kalkulator = open calculator
+buka pengaturan = open settings
+buka peramban = open browser
+buka unduhan = open downloads
+(jalankan|buka) {x} = open {x}
+tutup jendela [ini] = close this window
+tab baru = new tab
+tutup tab [ini] = close tab
+tutup {x} = close {x}
+(kecilkan semua jendela|tampilkan desktop) = minimize everything
+(tangkapan layar|ambil tangkapan layar) = take a screenshot
+
+# Sound and music
+(keraskan suara|besarkan volume) = volume up
+(kecilkan suara|kecilkan volume) = volume down
+volume ke {n} = set volume to {n}
+(bisukan|matikan suara|nyalakan suara) = mute
+(jeda|jeda musik) = pause
+lagu (berikutnya|selanjutnya) = next song
+lagu sebelumnya = previous song
+(mainkan|putar) {x} = play {x}
+
+# Time and notes
+(jam berapa|jam berapa sekarang) = what time is it
+(hari apa ini|hari ini hari apa|tanggal berapa hari ini) = what day is it
+(pengatur waktu|timer) {n} menit = timer {n} minutes
+ingatkan saya dalam {n} menit [untuk] {x} = remind me in {n} minutes to {x}
+batalkan timer = cancel timer
+(catatan|catat) {x} = note {x}
+(catatan saya|lihat catatan) = notes
+
+# Information
+(cuaca|bagaimana cuaca hari ini) = weather
+cuaca di {x} = weather in {x}
+(cari di internet|cari) {x} = search for {x}
+siapa [itu] {x} = look up {x}
+
+# Power: Barnaby asks first
+matikan (komputer|laptop) = shut down
+(mulai ulang|mulai ulang komputer) = restart
+(mode tidur|tidurkan komputer) = sleep
+kunci (komputer|layar) = lock my pc
