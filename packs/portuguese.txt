@@ -1,0 +1,48 @@
+# Português (Portuguese), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+ajuda = help
+(abrir|abre|abra) [a] calculadora = open calculator
+(abrir|abre|abra) [as] (configurações|definições) = open settings
+(abrir|abre|abra) [o] navegador = open browser
+(abrir|abre|abra) [os] (downloads|transferências) = open downloads
+(inicia|abrir|abre|abra) {x} = open {x}
+(fecha|feche) (a|esta) janela = close this window
+(nova aba|novo separador) = new tab
+(fecha|feche) (a aba|esta aba|o separador) = close tab
+(fechar|fecha|feche) {x} = close {x}
+(minimiza tudo|minimize tudo|mostra a área de trabalho) = minimize everything
+(captura de tela|captura de ecrã|tira um print) = take a screenshot
+
+# Sound and music
+(aumenta o volume|aumente o volume|mais alto) = volume up
+(baixa o volume|diminui o volume|diminua o volume|mais baixo) = volume down
+volume (em|para) {n} = set volume to {n}
+(tira o som|sem som) = mute
+(pausar|pausa a música|pause a música) = pause
+próxima música = next song
+música anterior = previous song
+(tocar|toque|põe) {x} = play {x}
+
+# Time and notes
+(que horas são|que hora são) = what time is it
+(que dia é hoje|qual é a data) = what day is it
+(temporizador|cronômetro) [de] {n} (minuto|minutos) = timer {n} minutes
+(lembra-me|me lembre|me lembra) (em|daqui a) {n} (minuto|minutos) [de] {x} = remind me in {n} minutes to {x}
+(cancela|cancele) o temporizador = cancel timer
+(anota|anote) {x} = note {x}
+(minhas notas|as minhas notas) = notes
+
+# Information
+(previsão do tempo|como está o tempo) = weather
+(previsão do tempo|como está o tempo) em {x} = weather in {x}
+(pesquisa|pesquise|procura|procure) {x} = search for {x}
+(quem foi|quem era|quem é) {x} = look up {x}
+
+# Power: Barnaby asks first
+(desligue|desliga) o (computador|pc) = shut down
+(reinicia|reinicie) o (computador|pc) = restart
+(suspende|suspenda) o (computador|pc) = sleep
+(bloqueia|bloqueie) o (computador|pc) = lock my pc

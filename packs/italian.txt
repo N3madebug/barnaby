@@ -1,0 +1,48 @@
+# Italiano (Italian), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+aiuto = help
+apri [la] calcolatrice = open calculator
+apri [le] impostazioni = open settings
+apri [il] browser = open browser
+apri [i] download = open downloads
+(avvia|apri) {x} = open {x}
+chiudi (la|questa) finestra = close this window
+(nuova scheda|apri una nuova scheda) = new tab
+chiudi (la|questa) scheda = close tab
+chiudi {x} = close {x}
+(riduci tutto|mostra il desktop) = minimize everything
+(schermata|fai uno screenshot|cattura schermo) = take a screenshot
+
+# Sound and music
+(alza il volume|più forte) = volume up
+(abbassa il volume|più piano) = volume down
+[metti il] volume (a|al) {n} = set volume to {n}
+(muto|togli l'audio) = mute
+(metti in pausa|pausa la musica) = pause
+(prossima canzone|canzone successiva) = next song
+canzone precedente = previous song
+(riproduci|suona|metti) {x} = play {x}
+
+# Time and notes
+(che ore sono|che ora è) = what time is it
+(che giorno è|che giorno è oggi) = what day is it
+timer [di|da] {n} (minuto|minuti) = timer {n} minutes
+ricordami tra {n} (minuto|minuti) [di] {x} = remind me in {n} minutes to {x}
+annulla il timer = cancel timer
+(prendi nota|annota) {x} = note {x}
+(le mie note|i miei appunti) = notes
+
+# Information
+(meteo|che tempo fa) = weather
+(che tempo fa|meteo) a {x} = weather in {x}
+(cerca su internet|cerca) {x} = search for {x}
+(chi era|chi è) {x} = look up {x}
+
+# Power: Barnaby asks first
+spegni (il computer|il pc) = shut down
+riavvia (il computer|il pc) = restart
+(sospendi|sospendi il computer) = sleep
+blocca (il computer|il pc) = lock my pc

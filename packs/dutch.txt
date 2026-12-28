@@ -1,0 +1,48 @@
+# Nederlands (Dutch), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+hulp = help
+open [de] rekenmachine = open calculator
+open [de] instellingen = open settings
+open [de] webbrowser = open browser
+open [de] gedownloade bestanden = open downloads
+open de app {x} = open {x}
+sluit (het|dit) venster = close this window
+nieuw tabblad = new tab
+sluit (het|dit) tabblad = close tab
+sluit {x} = close {x}
+(alles minimaliseren|minimaliseer alles|toon het bureaublad) = minimize everything
+(schermafbeelding|maak een schermafbeelding|maak een screenshot) = take a screenshot
+
+# Sound and music
+(harder|zet het geluid harder) = volume up
+(zachter|zet het geluid zachter) = volume down
+[zet het] volume op {n} = set volume to {n}
+(geluid uit|geluid aan|dempen) = mute
+(pauze|pauzeer|pauzeer de muziek) = pause
+volgend nummer = next song
+vorig nummer = previous song
+(speel|draai) {x} [af] = play {x}
+
+# Time and notes
+hoe laat is het = what time is it
+(welke dag is het|welke datum is het) = what day is it
+(kookwekker|timer) [van|op] {n} (minuut|minuten) = timer {n} minutes
+herinner me over {n} (minuut|minuten) [aan] {x} = remind me in {n} minutes to {x}
+(annuleer de timer|stop de timer) = cancel timer
+(notitie|noteer) {x} = note {x}
+(notities|mijn notities) = notes
+
+# Information
+(het weer|wat voor weer is het) = weather
+[het] weer in {x} = weather in {x}
+(zoek naar|zoek) {x} = search for {x}
+(wie was|wie is) {x} = look up {x}
+
+# Power: Barnaby asks first
+(sluit de computer af|sluit de pc af|zet de computer uit) = shut down
+(herstart|start de computer opnieuw op) = restart
+(slaapstand|zet de computer in slaapstand) = sleep
+vergrendel (de computer|de pc) = lock my pc

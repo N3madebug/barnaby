@@ -1,0 +1,48 @@
+# Română (Romanian), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+ajutor = help
+deschide calculatorul = open calculator
+deschide setările = open settings
+deschide browserul = open browser
+deschide descărcările = open downloads
+(deschide|pornește) {x} = open {x}
+închide fereastra = close this window
+filă nouă = new tab
+închide fila = close tab
+închide {x} = close {x}
+(minimizează tot|arată desktopul) = minimize everything
+(captură de ecran|fă o captură de ecran) = take a screenshot
+
+# Sound and music
+(mai tare|dă mai tare) = volume up
+(mai încet|dă mai încet) = volume down
+volum [la] {n} = set volume to {n}
+(oprește sunetul|pornește sunetul) = mute
+(pauză|oprește muzica) = pause
+melodia următoare = next song
+melodia anterioară = previous song
+(cântă|redă) {x} = play {x}
+
+# Time and notes
+(cât e ceasul|cât este ceasul|ce oră este) = what time is it
+(ce zi e azi|ce zi este azi) = what day is it
+(temporizator|cronometru) [de] {n} [de] (minut|minute) = timer {n} minutes
+amintește-mi peste {n} [de] (minut|minute) [să] {x} = remind me in {n} minutes to {x}
+anulează (cronometrul|temporizatorul) = cancel timer
+(notează|notiță) {x} = note {x}
+(notițe|notițele mele) = notes
+
+# Information
+(vremea|cum e vremea) = weather
+(cum e vremea|vremea) în {x} = weather in {x}
+(caută pe internet|caută) {x} = search for {x}
+(cine a fost|cine este|cine e) {x} = look up {x}
+
+# Power: Barnaby asks first
+închide (computerul|pc-ul) = shut down
+repornește (computerul|pc-ul) = restart
+(pune computerul în repaus|repaus) = sleep
+blochează (computerul|pc-ul) = lock my pc

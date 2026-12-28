@@ -1,0 +1,48 @@
+# Magyar (Hungarian), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+segítség = help
+nyisd meg a számológépet = open calculator
+nyisd meg a beállításokat = open settings
+nyisd meg a böngészőt = open browser
+nyisd meg a letöltéseket = open downloads
+(indítsd el|nyisd meg) [a|az] {x} = open {x}
+zárd be az ablakot = close this window
+új lap = new tab
+zárd be a lapot = close tab
+zárd be [a|az] {x} = close {x}
+(mindent kicsinyíts le|mutasd az asztalt) = minimize everything
+(képernyőkép|készíts képernyőképet) = take a screenshot
+
+# Sound and music
+hangosabban = volume up
+halkabban = volume down
+hangerő {n} = set volume to {n}
+(némítás|némítsd el) = mute
+(szünet|állítsd meg a zenét) = pause
+következő szám = next song
+előző szám = previous song
+játszd le {x} = play {x}
+
+# Time and notes
+(mennyi az idő|hány óra van) = what time is it
+(milyen nap van ma|hányadika van ma) = what day is it
+időzítő {n} perc = timer {n} minutes
+emlékeztess {n} perc múlva {x} = remind me in {n} minutes to {x}
+(időzítő törlése|töröld az időzítőt) = cancel timer
+(jegyezd fel|jegyzet) {x} = note {x}
+(jegyzetek|jegyzeteim) = notes
+
+# Information
+(időjárás|milyen az idő) = weather
+időjárás itt {x} = weather in {x}
+(keresd meg|keress rá) {x} = search for {x}
+(ki az a|ki volt) {x} = look up {x}
+
+# Power: Barnaby asks first
+(kapcsold ki a számítógépet|kapcsold ki a gépet) = shut down
+indítsd újra a (számítógépet|gépet) = restart
+altasd el a (számítógépet|gépet) = sleep
+zárold a (számítógépet|gépet) = lock my pc

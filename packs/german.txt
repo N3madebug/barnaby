@@ -1,0 +1,48 @@
+# Deutsch (German), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+hilfe = help
+(starte|öffne) [den] (taschenrechner|rechner) = open calculator
+öffne [die] einstellungen = open settings
+öffne [den] browser = open browser
+öffne [die] downloads = open downloads
+(starte|öffne|mach) {x} [auf] = open {x}
+(schließe|schließ) [das|dieses] fenster = close this window
+(neuer tab|öffne [einen] neuen tab) = new tab
+(schließe|schließ) [den] tab = close tab
+(schließe|schließ|beende) {x} = close {x}
+(alles minimieren|minimiere alles|zeig den desktop) = minimize everything
+(screenshot|mach [einen] screenshot|bildschirmfoto) = take a screenshot
+
+# Sound and music
+(lauter|mach lauter) = volume up
+(leiser|mach leiser) = volume down
+lautstärke [auf] {n} = set volume to {n}
+(ton aus|ton an|stummschalten) = mute
+(pause|musik anhalten) = pause
+(nächstes lied|nächster song) = next song
+(vorheriges lied|voriges lied|letztes lied) = previous song
+(spiele|spiel) {x} [ab] = play {x}
+
+# Time and notes
+(wie spät ist es|wie viel uhr ist es) = what time is it
+(welcher tag ist heute|welches datum ist heute) = what day is it
+timer [auf] {n} (minute|minuten) = timer {n} minutes
+erinnere mich in {n} (minute|minuten) [an] {x} = remind me in {n} minutes to {x}
+(timer abbrechen|timer löschen|lösche [den] timer) = cancel timer
+(notiere|notiz) {x} = note {x}
+(notizen|meine notizen) = notes
+
+# Information
+(wetter|wie ist das wetter|wie wird das wetter) = weather
+[wie ist das] wetter in {x} = weather in {x}
+suche [nach] {x} = search for {x}
+(wer ist|wer war) {x} = look up {x}
+
+# Power: Barnaby asks first
+(herunterfahren|fahr [den] (computer|pc) herunter) = shut down
+(neu starten|starte [den] (computer|pc) neu) = restart
+(energie sparen|ruhezustand) = sleep
+(sperren|sperre [den] (computer|pc)) = lock my pc

@@ -1,0 +1,48 @@
+# Norsk (Norwegian), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+hjelp = help
+åpne kalkulatoren = open calculator
+åpne innstillinger = open settings
+åpne nettleseren = open browser
+åpne nedlastinger = open downloads
+åpne {x} = open {x}
+lukk vinduet = close this window
+(ny fane i nettleseren|åpne en ny fane) = new tab
+lukk fanen = close tab
+lukk {x} = close {x}
+(minimer alle|vis skrivebordet på pc-en) = minimize everything
+(skjermbilde|ta et skjermbilde) = take a screenshot
+
+# Sound and music
+(høyere|skru opp lyden) = volume up
+(lavere|skru ned lyden) = volume down
+(sett volumet til|lydstyrke) {n} = set volume to {n}
+(slå av lyden|slå på lyden) = mute
+(sett på pause|sett musikken på pause) = pause
+neste sang = next song
+forrige låt = previous song
+spill [av] {x} = play {x}
+
+# Time and notes
+(hva er klokka|hva er klokken|hvor mye er klokka) = what time is it
+hvilken dag er det i dag = what day is it
+(nedtelling|tidtaker) [på] {n} (minutt|minutter) = timer {n} minutes
+minn meg på om {n} (minutt|minutter) [å] {x} = remind me in {n} minutes to {x}
+(avbryt tidtakeren|stopp tidtakeren) = cancel timer
+(skriv ned dette|noter ned) {x} = note {x}
+(notater|mine notater) = notes
+
+# Information
+(været|hvordan er været) = weather
+(hvordan er været|været) i {x} = weather in {x}
+(søk etter|søk) {x} = search for {x}
+(hvem var|hvem er) {x} = look up {x}
+
+# Power: Barnaby asks first
+slå av (datamaskinen|pc-en) = shut down
+start (datamaskinen|pc-en) på nytt = restart
+(hvilemodus|sett datamaskinen i hvilemodus) = sleep
+lås (datamaskinen|pc-en) = lock my pc

@@ -1,0 +1,48 @@
+# Dansk (Danish), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+hjælp = help
+åbn lommeregneren = open calculator
+åbn indstillinger = open settings
+åbn browseren = open browser
+åbn overførsler = open downloads
+åbn {x} = open {x}
+luk vinduet = close this window
+(ny fane|åbn en ny fane) = new tab
+luk fanen = close tab
+luk {x} = close {x}
+(minimer alt|vis skrivebordet) = minimize everything
+(skærmbillede|tag et skærmbillede) = take a screenshot
+
+# Sound and music
+(skru op|skru op for lyden) = volume up
+(skru ned|skru ned for lyden) = volume down
+(sæt lydstyrken til|lydstyrke) {n} = set volume to {n}
+(slå lyden fra|slå lyden til) = mute
+(sæt på pause|sæt musikken på pause) = pause
+næste sang = next song
+forrige sang = previous song
+afspil {x} = play {x}
+
+# Time and notes
+(hvad er klokken|hvor mange er klokken) = what time is it
+hvilken dag er det [i dag] = what day is it
+(minutur|timer) [på] {n} (minut|minutter) = timer {n} minutes
+mind mig om {n} (minut|minutter) [om|på] at {x} = remind me in {n} minutes to {x}
+(annuller timeren|stop timeren) = cancel timer
+(skriv ned|notér) {x} = note {x}
+(noter|mine noter) = notes
+
+# Information
+(vejret|hvordan er vejret) = weather
+(hvordan er vejret|vejret) i {x} = weather in {x}
+(søg efter|søg) {x} = search for {x}
+(hvem var|hvem er) {x} = look up {x}
+
+# Power: Barnaby asks first
+sluk computeren = shut down
+genstart [computeren] = restart
+(slumre|sæt computeren på slumre) = sleep
+lås computeren = lock my pc

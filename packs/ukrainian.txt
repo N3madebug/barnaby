@@ -1,0 +1,48 @@
+# Українська (Ukrainian), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+допоможи = help
+відкрий калькулятор = open calculator
+відкрий налаштування = open settings
+відкрий браузер = open browser
+відкрий завантаження = open downloads
+(запусти програму|відкрий) {x} = open {x}
+закрий вікно = close this window
+нова вкладка = new tab
+закрий вкладку = close tab
+закрий {x} = close {x}
+(згорни все|покажи робочий стіл) = minimize everything
+(знімок екрана|зроби знімок екрана|зроби скріншот) = take a screenshot
+
+# Sound and music
+(гучніше|голосніше) = volume up
+тихіше = volume down
+гучність [на] {n} = set volume to {n}
+(вимкни звук|увімкни звук) = mute
+(зупини музику|постав на паузу) = pause
+наступна пісня = next song
+попередня пісня = previous song
+(увімкни|грай) {x} = play {x}
+
+# Time and notes
+(котра година|яка година) = what time is it
+(який сьогодні день|яке сьогодні число) = what day is it
+таймер на {n} (хвилину|хвилини|хвилин) = timer {n} minutes
+нагадай [мені] через {n} (хвилину|хвилини|хвилин) {x} = remind me in {n} minutes to {x}
+(скасуй таймер|зупини таймер) = cancel timer
+(запиши собі|нотатка) {x} = note {x}
+(нотатки|мої нотатки) = notes
+
+# Information
+(погода|яка погода) = weather
+(яка погода|погода) (в|у) {x} = weather in {x}
+(знайди в інтернеті|шукай) {x} = search for {x}
+(хто такий|хто така|ким була|ким був) {x} = look up {x}
+
+# Power: Barnaby asks first
+вимкни комп'ютер = shut down
+перезавантаж комп'ютер = restart
+(режим сну|приспи комп'ютер) = sleep
+заблокуй комп'ютер = lock my pc

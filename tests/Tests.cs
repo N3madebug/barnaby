@@ -259,6 +259,24 @@ public static class Tests
         Expect("zamkni", "asks", "lock");
         Expect("počasie v Bratislave", "finds", "sky");
         Expect("movie night", "acts", "");
+        // Other languages, also those without spaces, with their own question marks, and with marks that belong to the letter.
+        Action<string, string> means = (said, command) => Is("means: " + said, string.Join("; ", brain.Packs.Find(said) ?? new List<string>()), command);
+        means("Öffne den Taschenrechner!", "open calculator");
+        means("abre la calculadora", "open calculator");
+        means("abre a calculadora", "open calculator");
+        means("Abre Fotos de Muñoz", "open Fotos de Muñoz");
+        means("\u00bfQué hora es?", "what time is it");
+        means("éteins l\u2019ordinateur", "shut down");
+        means("Wie ist das Wetter in Zürich?", "weather in Zürich");
+        means("電卓を開いて", "open calculator");
+        means("Barnaby、ガスの天気。", "weather in ガス");
+        means("5分後にゴミ出しを思い出させて", "remind me in 5 minutes to ゴミ出し");
+        means("播放周杰伦", "play 周杰伦");
+        means("서울 날씨", "weather in 서울");
+        means("كم الساعة؟", "what time is it");
+        means("нагадай через 10 хвилин зателефонувати мамі", "remind me in 10 minutes to зателефонувати мамі");
+        means("start a timer for 5 minutes", "");
+        means("such a nice day", "");
         Expect("time for tea", "acts", "4 minutes");
         Expect("I can barely hear this song", "acts", "up");
     }

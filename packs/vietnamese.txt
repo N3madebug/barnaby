@@ -1,0 +1,48 @@
+# Tiếng Việt (Vietnamese), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+(trợ giúp|giúp tôi) = help
+mở máy tính bỏ túi = open calculator
+mở cài đặt = open settings
+mở trình duyệt = open browser
+mở thư mục tải xuống = open downloads
+(khởi động|mở) {x} = open {x}
+đóng cửa sổ [này] = close this window
+(thẻ mới|mở thẻ mới) = new tab
+đóng thẻ [này] = close tab
+đóng {x} = close {x}
+(thu nhỏ tất cả|hiện màn hình chính) = minimize everything
+(chụp màn hình|chụp ảnh màn hình) = take a screenshot
+
+# Sound and music
+(tăng âm lượng|to lên) = volume up
+(giảm âm lượng|nhỏ lại) = volume down
+âm lượng {n} = set volume to {n}
+(tắt tiếng|bật tiếng) = mute
+(tạm dừng|tạm dừng nhạc) = pause
+bài tiếp theo = next song
+bài trước = previous song
+(phát bài|phát) {x} = play {x}
+
+# Time and notes
+(mấy giờ rồi|bây giờ là mấy giờ) = what time is it
+(hôm nay là thứ mấy|hôm nay là ngày mấy) = what day is it
+hẹn giờ {n} phút = timer {n} minutes
+nhắc tôi sau {n} phút {x} = remind me in {n} minutes to {x}
+hủy hẹn giờ = cancel timer
+ghi chú {x} = note {x}
+(ghi chú của tôi|xem ghi chú) = notes
+
+# Information
+(thời tiết|thời tiết hôm nay) = weather
+thời tiết ở {x} = weather in {x}
+(tìm kiếm|tìm) {x} = search for {x}
+(người nào là|ai là) {x} = look up {x}
+
+# Power: Barnaby asks first
+tắt máy [tính] = shut down
+khởi động lại [máy tính] = restart
+(chế độ ngủ|cho máy ngủ) = sleep
+khóa (máy tính|màn hình) = lock my pc

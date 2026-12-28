@@ -1,0 +1,48 @@
+# Svenska (Swedish), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+hjälp mig = help
+öppna (kalkylatorn|miniräknaren) = open calculator
+öppna inställningar = open settings
+öppna webbläsaren = open browser
+öppna hämtade filer = open downloads
+(starta|öppna) {x} = open {x}
+stäng fönstret = close this window
+ny flik = new tab
+stäng fliken = close tab
+stäng {x} = close {x}
+(minimera allt|visa skrivbordet) = minimize everything
+(skärmbild|ta en skärmbild|ta en skärmdump) = take a screenshot
+
+# Sound and music
+(höj volymen|höj ljudet) = volume up
+(sänk volymen|sänk ljudet) = volume down
+(sätt volymen på|volym) {n} = set volume to {n}
+(stäng av ljudet|slå på ljudet) = mute
+(pausa|pausa musiken) = pause
+nästa låt = next song
+(förra låten|föregående låt) = previous song
+spela {x} = play {x}
+
+# Time and notes
+(vad är klockan|hur mycket är klockan) = what time is it
+vilken dag är det [idag] = what day is it
+(äggklocka|timer) [på] {n} (minut|minuter) = timer {n} minutes
+påminn mig om {n} (minut|minuter) [att] {x} = remind me in {n} minutes to {x}
+(avbryt timern|stoppa timern) = cancel timer
+(anteckning|anteckna) {x} = note {x}
+(anteckningar|mina anteckningar) = notes
+
+# Information
+(vädret|väder|hur är vädret) = weather
+(hur är vädret|vädret|väder) i {x} = weather in {x}
+(sök efter|sök) {x} = search for {x}
+(vem var|vem är) {x} = look up {x}
+
+# Power: Barnaby asks first
+stäng av datorn = shut down
+starta om datorn = restart
+(viloläge|sätt datorn i viloläge) = sleep
+lås datorn = lock my pc

@@ -1,0 +1,48 @@
+# Ελληνικά (Greek), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+βοήθεια = help
+άνοιξε την αριθμομηχανή = open calculator
+άνοιξε τις ρυθμίσεις = open settings
+άνοιξε τον περιηγητή = open browser
+άνοιξε τις λήψεις = open downloads
+(άνοιξε|ξεκίνα) [το|τη|την|τον] {x} = open {x}
+κλείσε το παράθυρο = close this window
+νέα καρτέλα = new tab
+κλείσε την καρτέλα = close tab
+κλείσε [το|τη|την|τον] {x} = close {x}
+(ελαχιστοποίησε τα όλα|δείξε την επιφάνεια εργασίας) = minimize everything
+(στιγμιότυπο οθόνης|βγάλε στιγμιότυπο οθόνης) = take a screenshot
+
+# Sound and music
+(πιο δυνατά|δυνάμωσε) = volume up
+(πιο σιγά|χαμήλωσε) = volume down
+ένταση [στο] {n} = set volume to {n}
+(σίγαση|κλείσε τον ήχο|άνοιξε τον ήχο) = mute
+(παύση|σταμάτα τη μουσική) = pause
+επόμενο τραγούδι = next song
+προηγούμενο τραγούδι = previous song
+παίξε {x} = play {x}
+
+# Time and notes
+(τι ώρα είναι|τι ώρα είναι τώρα) = what time is it
+(τι μέρα είναι|τι μέρα είναι σήμερα) = what day is it
+χρονόμετρο [για] {n} (λεπτό|λεπτά) = timer {n} minutes
+θύμισέ μου σε {n} (λεπτό|λεπτά) [να] {x} = remind me in {n} minutes to {x}
+ακύρωσε το χρονόμετρο = cancel timer
+(σημείωση|σημείωσε) {x} = note {x}
+(σημειώσεις|οι σημειώσεις μου) = notes
+
+# Information
+(καιρός|τι καιρό κάνει) = weather
+(τι καιρό κάνει|καιρός) (στο|στη|στην) {x} = weather in {x}
+(αναζήτησε|ψάξε) {x} = search for {x}
+(ποιος είναι|ποια είναι|ποιος ήταν|ποια ήταν) [ο|η] {x} = look up {x}
+
+# Power: Barnaby asks first
+(κλείσε|σβήσε) τον υπολογιστή = shut down
+(επανεκκίνηση|κάνε επανεκκίνηση) = restart
+(αναστολή|αναστολή λειτουργίας) = sleep
+κλείδωσε τον υπολογιστή = lock my pc

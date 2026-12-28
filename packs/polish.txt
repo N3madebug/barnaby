@@ -1,0 +1,48 @@
+# Polski (Polish), for typed commands. Listening only understands English for now.
+# Accents can be left out. Written with the help of AI and not checked by a native speaker yet:
+# if a line sounds odd, please correct it or add your own.
+
+# Programs and windows
+pomoc = help
+(uruchom|otwórz) kalkulator = open calculator
+otwórz ustawienia = open settings
+otwórz przeglądarkę = open browser
+otwórz pobrane = open downloads
+(uruchom|otwórz|włącz) {x} = open {x}
+zamknij [to] okno = close this window
+nowa karta = new tab
+zamknij kartę = close tab
+zamknij {x} = close {x}
+(zminimalizuj wszystko|pokaż pulpit) = minimize everything
+(zrzut ekranu|zrób zrzut ekranu) = take a screenshot
+
+# Sound and music
+(głośniej|zrób głośniej) = volume up
+(ciszej|zrób ciszej) = volume down
+głośność [na] {n} = set volume to {n}
+(wycisz|wyłącz dźwięk|włącz dźwięk) = mute
+(pauza|zatrzymaj muzykę) = pause
+(następna piosenka|następny utwór) = next song
+(poprzednia piosenka|poprzedni utwór) = previous song
+(odtwórz|zagraj) {x} = play {x}
+
+# Time and notes
+(która godzina|która jest godzina) = what time is it
+(jaki dziś dzień|jaki dzisiaj dzień|jaki jest dzisiaj dzień) = what day is it
+minutnik [na] {n} (minuta|minutę|minuty|minut) = timer {n} minutes
+przypomnij mi za {n} (minutę|minuty|minut) {x} = remind me in {n} minutes to {x}
+(anuluj minutnik|wyłącz minutnik) = cancel timer
+(notatka|zanotuj|zapisz) {x} = note {x}
+(notatki|moje notatki) = notes
+
+# Information
+(pogoda|jaka jest pogoda|jaka będzie pogoda) = weather
+[jaka jest] pogoda w {x} = weather in {x}
+(znajdź w internecie|wyszukaj|szukaj) {x} = search for {x}
+(kto to jest|kim jest|kim była|kim był) {x} = look up {x}
+
+# Power: Barnaby asks first
+wyłącz (komputer|komputera) = shut down
+uruchom ponownie [komputer] = restart
+(uśpij|uśpij komputer) = sleep
+zablokuj (komputer|ekran) = lock my pc
