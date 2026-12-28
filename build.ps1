@@ -17,7 +17,7 @@ $common += 'PresentationCore', 'PresentationFramework', 'WindowsBase', 'System.X
   'System.Drawing', 'UIAutomationTypes', 'Microsoft.CSharp', 'System.Core' | ForEach-Object { "/r:$_.dll" }
 $source = @(Get-ChildItem "$PSScriptRoot\src" -Filter *.cs | ForEach-Object FullName)
 
-& $csc $common /target:winexe "/out:$app\Barnaby.exe" $source
+& $csc $common /target:winexe "/win32icon:$PSScriptRoot\icon\barnaby.ico" "/out:$app\Barnaby.exe" $source
 if ($LASTEXITCODE -ne 0) { throw 'The build failed. If Barnaby is open, close it and try again.' }
 Write-Host "Built $app\Barnaby.exe"
 
