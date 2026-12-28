@@ -94,6 +94,10 @@ About 2,500 lines of C# in [`src`](src). It is written for the compiler that shi
 
 Phrases, languages and bug reports are all welcome, and most need no programming. [CONTRIBUTING.md](CONTRIBUTING.md) has a list of good places to start.
 
+## Credits
+
+Barnaby's icon was designed by Mohamed ([@mohaaraa099](https://github.com/mohaaraa099)). Thank you!
+
 ## License
 
 The code is under the [MIT license](LICENSE). The parts that setup downloads have their own licenses, listed in [THIRD-PARTY.md](THIRD-PARTY.md).
